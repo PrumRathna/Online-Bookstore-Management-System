@@ -5,7 +5,6 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\BookSlideController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashBoardController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
@@ -15,10 +14,6 @@ Route::get('/about/index', [AboutController::class, 'index']);
 Route::get('/about/create', [AboutController::class, 'create']);
 
 Route::redirect('/', '/book');
-Route::get('/charity', [HomeController::class, 'index'])->name('home');
-Route::get('/donate', [HomeController::class, 'donate']);
-
-Route::get('/news', [HomeController::class, 'news']);
 
 Route::get('/dashboard', [DashBoardController::class, 'index'])->name('dashboard');
 Route::get('/dashboard/slides', [BookSlideController::class, 'index'])->name('slides.index');
