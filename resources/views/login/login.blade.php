@@ -3,58 +3,64 @@
 @section('title', 'Sign in')
 
 @section('content')
-    <main class="login-shell">
-        <section class="login-card" aria-label="Sign in">
-            <div class="login-hero">
-                <div class="login-hero-content">
-                    <h1>Welcome Back</h1>
-                    <p>Join our private network to discover job opportunities and connect with professionals.</p>
+    <main class="auth-card">
+        <aside class="auth-aside">
+            <a class="brand" href="{{ route('book') }}">
+                <span class="brand-mark" aria-hidden="true">B</span>
+                <span>{{ config('app.name', 'Bookstore') }}</span>
+            </a>
+            <div class="aside-copy">
+                <h1>Good to have you back.</h1>
+                <p>Sign in to continue to your account and manage your bookstore workspace.</p>
+            </div>
+            <div class="aside-foot">A better reading experience starts here.</div>
+        </aside>
+
+        <section class="auth-panel">
+            <form class="auth-form" method="POST" action="{{ route('login.authenticate') }}">
+                @csrf
+                <h2>Welcome back</h2>
+                <p class="auth-intro">Enter your email and password to sign in.</p>
+
+                @if (session('status'))
+                    <div class="auth-message" role="status">{{ session('status') }}</div>
+                @endif
+                @if ($errors->any())
+                    <div class="auth-error" role="alert">{{ $errors->first() }}</div>
+                @endif
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" value="{{ old('email') }}"
+                        placeholder="you@example.com" autocomplete="email" required autofocus>
+                    @error('email')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
-            </div>
 
-            <div class="login-form-panel">
-                <form class="login-form" method="POST" action="{{ route('login.authenticate') }}">
-                    @csrf
-                    <h2>Sign in</h2>
-
-                    @if ($errors->any())
-                        <div class="error" role="alert">{{ $errors->first() }}</div>
-                    @endif
-
-                    <div class="field">
-                        <label for="email">Email</label>
-                        <input id="email" name="email" type="text" value="{{ old('email') }}"
-                            placeholder="john@readymadeui.com" autocomplete="email" autofocus>
-                    </div>
-
-                    <div class="field password-field">
-                        <label for="password">Password</label>
-                        <input id="password" name="password" type="password" placeholder="••••••••"
-                            autocomplete="current-password">
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-input">
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
                         <button class="toggle-password" type="button" aria-label="Show password"
-                            onclick="togglePassword()">&#128065;</button>
+                            onclick="togglePassword()">Show</button>
                     </div>
+                    @error('password')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+                </div>
 
-                    <div class="form-options">
-                        <label class="remember" for="remember">
-                            <input id="remember" name="remember" type="checkbox" value="1"
-                                @checked(old('remember'))>
-                            <span>Remember me</span>
-                        </label>
-                        <a href="#">Forgot password?</a>
-                    </div>
+                <div class="form-row">
+                    <label class="remember" for="remember">
+                        <input id="remember" name="remember" type="checkbox" value="1" @checked(old('remember'))>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="{{ route('password.request') }}">Forgot password?</a>
+                </div>
 
-                    <button class="submit-button" type="submit">Sign in</button>
-
-                    <div class="divider"><span>or</span></div>
-
-                    <button class="google-button" type="button">
-                        <span class="google-icon">G</span> Sign in with Google
-                    </button>
-
-                    <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
-                </form>
-            </div>
+                <button class="submit-button" type="submit">Sign in</button>
+                <p class="auth-footer">New here? <a href="{{ route('register') }}">Create an account</a></p>
+            </form>
         </section>
     </main>
 
@@ -65,6 +71,7 @@
             const isPassword = password.type === 'password';
 
             password.type = isPassword ? 'text' : 'password';
+            button.textContent = isPassword ? 'Hide' : 'Show';
             button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
         }
     </script>
