@@ -70,10 +70,31 @@
             color: #ffeb3b;
         }
 
+        .book-auth-actions {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            margin-right: 1.5rem;
+        }
+
+        .book-auth-actions .btn {
+            white-space: nowrap;
+        }
+
         @media (max-width: 575.98px) {
             .intro-slider-container,
             .intro-slide {
                 height: 280px;
+            }
+
+            .book-auth-actions {
+                gap: .3rem;
+                margin-right: .7rem;
+            }
+
+            .book-auth-actions .btn {
+                padding: .7rem .8rem;
+                font-size: 1.1rem;
             }
         }
 
@@ -758,6 +779,13 @@
                                 </li>
                             </ul><!-- End .menu -->
                         </nav><!-- End .main-nav -->
+
+                        @guest
+                            <div class="book-auth-actions">
+                                <a href="{{ route('login') }}" class="btn btn-outline-primary-2">Sign in</a>
+                                <a href="{{ route('register') }}" class="btn btn-primary">Sign up</a>
+                            </div>
+                        @endguest
 
                         <div class="header-search">
                             <a href="#" class="search-toggle" role="button"><i class="icon-search"></i></a>
@@ -1718,7 +1746,8 @@
                                     <li><a href="contact-2.html">Contact 02</a></li>
                                 </ul>
                             </li>
-                            <li><a href="login.html">Login</a></li>
+                            <li><a href="{{ route('login') }}">Sign in</a></li>
+                            <li><a href="{{ route('register') }}">Sign up</a></li>
                             <li><a href="faq.html">FAQs</a></li>
                             <li><a href="404.html">Error 404</a></li>
                             <li><a href="coming-soon.html">Coming Soon</a></li>
