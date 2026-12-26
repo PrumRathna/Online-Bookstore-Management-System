@@ -12,7 +12,7 @@ class EmailVerificationController extends Controller
     public function notice(Request $request): View|RedirectResponse
     {
         return $request->user()->hasVerifiedEmail()
-            ? redirect()->route('dashboard')
+            ? redirect()->route('book')
             : view('auth.verify-email');
     }
 
@@ -22,13 +22,13 @@ class EmailVerificationController extends Controller
             $request->fulfill();
         }
 
-        return redirect()->intended(route('dashboard'))->with('status', 'email-verified');
+        return redirect()->route('book')->with('status', 'email-verified');
     }
 
     public function send(Request $request): RedirectResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->route('dashboard');
+            return redirect()->route('book');
         }
 
         $request->user()->sendEmailVerificationNotification();

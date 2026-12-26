@@ -11,17 +11,27 @@ class LoginController extends Controller
 {
     public function index(): View|RedirectResponse
     {
-        return Auth::check()
-            ? redirect()->intended(route('dashboard'))
-            : view('login.login');
+        if (Auth::check()) {
+            return Auth::user()->isAdmin()
+                ? redirect()->intended(route('dashboard'))
+                : redirect()->route('book');
+        }
+
+        return view('login.login');
     }
 
     public function authenticate(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
+        $validated = $request->validate([
+            'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
+
+        $loginField = filter_var($validated['email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
+        $credentials = [
+            $loginField => $validated['email'],
+            'password' => $validated['password'],
+        ];
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
@@ -31,7 +41,11 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        if (Auth::user()->isAdmin()) {
+            return redirect()->intended(route('dashboard'));
+        }
+
+        return redirect()->route('book');
     }
 
     public function logout(Request $request): RedirectResponse

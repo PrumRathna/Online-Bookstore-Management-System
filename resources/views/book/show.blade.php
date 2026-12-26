@@ -171,8 +171,8 @@
             <div class="header-middle sticky-header">
                 <div class="container d-flex align-items-center justify-content-between">
                     <a href="{{ route('book') }}" class="logo">
-                        <img src="{{ asset('assets/book/images/demos/demo-11/logo.png') }}" alt="Book Store" width="100"
-                            height="31">
+                        <img src="{{ asset('assets/book/images/bookstore-logo.svg') }}" alt="Bookstore Logo" width="150"
+                            height="33">
                     </a>
                     <a href="{{ route('book') }}" class="btn btn-outline-dark">Back to books</a>
                 </div>

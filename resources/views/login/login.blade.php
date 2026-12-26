@@ -20,7 +20,7 @@
             <form class="auth-form" method="POST" action="{{ route('login.authenticate') }}">
                 @csrf
                 <h2>Welcome back</h2>
-                <p class="auth-intro">Enter your email and password to sign in.</p>
+                <p class="auth-intro">Enter your email or username and password to sign in.</p>
 
                 @if (session('status'))
                     <div class="auth-message" role="status">{{ session('status') }}</div>
@@ -30,9 +30,9 @@
                 @endif
 
                 <div class="field">
-                    <label for="email">Email address</label>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}"
-                        placeholder="you@example.com" autocomplete="email" required autofocus>
+                    <label for="email">Email or username</label>
+                    <input id="email" name="email" type="text" value="{{ old('email') }}"
+                        placeholder="you@example.com or admin" autocomplete="username" required autofocus>
                     @error('email')
                         <div class="field-error">{{ $message }}</div>
                     @enderror

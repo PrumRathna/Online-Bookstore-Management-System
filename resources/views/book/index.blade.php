@@ -351,9 +351,9 @@
                             <i class="icon-bars"></i>
                         </button>
 
-                        <a href="index.html" class="logo">
-                            <img src="assets/book/images/demos/demo-11/logo.png" alt="BOOK STORE Logo" width="82"
-                                height="25">
+                        <a href="{{ route('book') }}" class="logo">
+                            <img src="{{ asset('assets/book/images/bookstore-logo.svg') }}" alt="Bookstore Logo" width="150"
+                                height="33">
                         </a>
                     </div><!-- End .header-left -->
 
@@ -787,6 +787,18 @@
                             </div>
                         @endguest
 
+                        @auth
+                            <div class="book-auth-actions">
+                                @if (auth()->user()->isAdmin())
+                                    <a href="{{ route('dashboard') }}" class="btn btn-outline-primary-2">Dashboard</a>
+                                @endif
+                                <form method="POST" action="{{ route('logout') }}" class="mb-0">
+                                    @csrf
+                                    <button type="submit" class="btn btn-primary">Sign out</button>
+                                </form>
+                            </div>
+                        @endauth
+
                         <div class="header-search">
                             <a href="#" class="search-toggle" role="button"><i class="icon-search"></i></a>
                             <form action="#" method="get">
@@ -856,6 +868,16 @@
         </header><!-- End .header -->
 
         <main class="main">
+            @if (session('status') === 'email-verified')
+                <div class="container mt-3">
+                    <div class="alert alert-success alert-dismissible fade show mb-0" role="alert">
+                        <strong>Email verified!</strong> Your account is ready — you can now browse and order books.
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                </div>
+            @endif
             <div class="intro-slider-container mb-4">
                 <div class="intro-slider owl-carousel owl-simple owl-nav-inside" data-toggle="owl" data-owl-options='{
                         "nav": false, 
@@ -1558,7 +1580,8 @@
                         <div class="col-lg-5 col-md-6">
                             <div class="widget widget-about">
                                 <a href="{{ route('book') }}" class="footer-logo">
-                                    <img src="{{ asset('assets/book/images/demos/demo-11/logo.png') }}" alt="Molla">
+                                    <img src="{{ asset('assets/book/images/bookstore-logo.svg') }}" alt="Bookstore" width="150"
+                                        height="33" style="width: 15rem; height: auto;">
                                 </a>
                                 <p>Praesent dapibus, neque id cursus ucibus, tortor neque egestas augue, eu vulputate
                                     magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan

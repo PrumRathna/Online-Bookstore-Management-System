@@ -73,12 +73,28 @@ class AuthenticationTest extends TestCase
         $this->post(route('login.authenticate'), [
             'email' => $user->email,
             'password' => 'correct-horse-battery',
-        ])->assertRedirect(route('dashboard'));
+        ])->assertRedirect(route('book'));
 
         $this->assertAuthenticatedAs($user);
     }
 
-    public function test_management_requires_verification_and_signed_link_verifies_email(): void
+    public function test_admin_login_redirects_to_dashboard(): void
+    {
+        $admin = User::factory()->admin()->create([
+            'name' => 'admin',
+            'email' => 'admin@example.com',
+            'password' => '123123',
+        ]);
+
+        $this->post(route('login.authenticate'), [
+            'email' => 'admin',
+            'password' => '123123',
+        ])->assertRedirect(route('dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_verification_redirects_to_home_and_dashboard_is_admin_only(): void
     {
         $this->get(route('dashboard'))->assertRedirect(route('login'));
 
@@ -97,8 +113,35 @@ class AuthenticationTest extends TestCase
             ]
         );
 
-        $this->get($verificationUrl)->assertRedirect(route('dashboard'));
+        $this->get($verificationUrl)
+            ->assertRedirect(route('book'))
+            ->assertSessionHas('status', 'email-verified');
+
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
+
+        $this->actingAs($user->fresh())
+            ->get(route('dashboard'))
+            ->assertForbidden();
+
+        $admin = User::factory()->admin()->create();
+
+        \Illuminate\Support\Facades\Schema::create('categorytbl', function ($table) {
+            $table->id('cateid');
+            $table->string('catetitle')->nullable();
+        });
+        \Illuminate\Support\Facades\Schema::create('producttbl', function ($table) {
+            $table->id('proid');
+            $table->string('proname')->nullable();
+            $table->string('author')->nullable();
+            $table->string('isbn')->nullable();
+            $table->unsignedBigInteger('cateid')->nullable();
+            $table->decimal('price', 10, 2)->default(0);
+            $table->integer('qty')->default(0);
+        });
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertOk();
     }
 
     public function test_password_reset_email_can_be_used_to_change_the_password(): void

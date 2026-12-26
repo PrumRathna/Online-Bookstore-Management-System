@@ -44,7 +44,7 @@ Route::middleware('auth')->group(function () {
         ->name('verification.send');
 });
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::get('/dashboard', [DashBoardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/slides', [BookSlideController::class, 'index'])->name('slides.index');
     Route::post('/dashboard/slides', [BookSlideController::class, 'store'])->name('slides.store');
