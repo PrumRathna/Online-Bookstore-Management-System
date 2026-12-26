@@ -99,67 +99,122 @@
         }
 
         .book-footer .footer-newsletter {
-            padding: 6rem 0 7rem;
-            color: #777;
-            background: #fff;
+            padding: 6rem 0 6.5rem;
+            color: #4f5875;
+            background: linear-gradient(135deg, #f2f4ff 0%, #e7ecff 55%, #edf0ff 100%);
+            border-top: 1px solid #dfe5fa;
             text-align: center;
         }
 
         .book-footer .footer-newsletter .newsletter-icon {
-            display: block;
-            margin-bottom: 1.2rem;
-            color: #222;
-            font-size: 3.2rem;
+            display: inline-grid;
+            width: 5.4rem;
+            height: 5.4rem;
+            place-items: center;
+            margin-bottom: 1.4rem;
+            border-radius: 50%;
+            color: #2f4be0;
+            background: #fff;
+            box-shadow: 0 .8rem 2.2rem rgba(47, 75, 224, .12);
+            font-size: 2.6rem;
         }
 
         .book-footer .footer-newsletter .title {
-            margin-bottom: 0;
-            color: #222;
-            font-size: 2.2rem;
+            margin-bottom: .4rem;
+            color: #0f1324;
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -.02em;
         }
 
         .book-footer .footer-newsletter .title-desc {
-            margin: .4rem 0 2.4rem;
-            color: #777;
-            font-size: 1.4rem;
+            margin: .2rem 0 2.6rem;
+            color: #5a6380;
+            font-size: 1.45rem;
         }
 
         .book-footer .newsletter-form {
             display: flex;
-            max-width: 57rem;
+            max-width: 54rem;
             margin: 0 auto;
+            gap: .8rem;
+            align-items: center;
         }
 
         .book-footer .newsletter-form .form-control {
             min-width: 0;
-            height: 4.6rem;
-            border: 1px solid #e5e5e5;
-            border-radius: .3rem 0 0 .3rem;
+            height: 4.8rem;
+            padding: 0 2.2rem;
+            border: 1px solid #d5dcf5;
+            border-radius: 999px;
+            color: #0f1324;
+            background: #fff;
             font-size: 1.4rem;
+            box-shadow: 0 .4rem 1.4rem rgba(15, 19, 36, .04);
+        }
+
+        .book-footer .newsletter-form .form-control:focus {
+            border-color: #2f4be0;
+            box-shadow: 0 0 0 .3rem rgba(47, 75, 224, .14);
         }
 
         .book-footer .newsletter-form .btn {
             flex: 0 0 auto;
-            border-radius: 0 .3rem .3rem 0;
-            background: #1abc9c;
+            height: 4.8rem;
+            padding: 0 2.6rem;
+            border: 0;
+            border-radius: 999px;
+            background: #0b1026;
             color: #fff;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            box-shadow: 0 .8rem 2rem rgba(11, 16, 38, .18);
+            transition: background .18s ease, transform .18s ease;
         }
 
         .book-footer .newsletter-form .btn:hover {
-            background: #16a085;
+            background: #2f4be0;
+            color: #fff;
+            transform: translateY(-1px);
         }
 
         .book-footer .footer-middle {
+            padding: 5.5rem 0 3.2rem;
             background: #fff;
+            border-top: 1px solid #e6eaf5;
+            color: #5a6380;
         }
 
         .book-footer .footer-logo img {
-            width: 10.5rem;
-            height: auto;
+            width: auto;
+            height: 7.4rem;
+            object-fit: contain;
+        }
+
+        .book-footer .widget-title {
+            color: #0f1324;
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+
+        .book-footer .widget-list a {
+            color: #5a6380;
+            transition: color .15s ease;
+        }
+
+        .book-footer .widget-list a:hover {
+            color: #2f4be0;
         }
 
         .book-footer .widget-about p {
             max-width: none;
+            color: #5a6380;
+        }
+
+        .book-footer .widget-about p a {
+            color: #2f4be0;
+            font-weight: 500;
         }
 
         .book-footer .widget-about-info {
@@ -173,8 +228,18 @@
             min-width: 0;
         }
 
+        .book-footer .widget-about-title {
+            color: #0f1324;
+            font-weight: 600;
+        }
+
         .book-footer .footer-contact > a {
-            color: #1abc9c;
+            color: #2f4be0;
+            font-weight: 600;
+        }
+
+        .book-footer .footer-contact > a:hover {
+            color: #0b1026;
         }
 
         .book-footer .footer-payments {
@@ -184,8 +249,41 @@
             height: auto;
         }
 
+        .book-footer .footer-bottom {
+            background: #0b1026;
+            color: #c8d0eb;
+        }
+
+        .book-footer .footer-bottom .container {
+            border-top: 0;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .book-footer .footer-bottom .footer-copyright,
+        .book-footer .footer-bottom .footer-copyright strong {
+            color: #f1f4ff;
+        }
+
+        .book-footer .footer-bottom .footer-menu a {
+            color: #b7c2e6;
+        }
+
+        .book-footer .footer-bottom .footer-menu a:hover {
+            color: #fff;
+        }
+
         .book-footer .footer-bottom .social-media-label {
             margin-right: .8rem;
+            color: #b7c2e6;
+        }
+
+        .book-footer .footer-bottom .social-icon {
+            color: #d6dcf5;
+        }
+
+        .book-footer .footer-bottom .social-icon:hover {
+            color: #7c90ff;
         }
 
         @media (max-width: 767.98px) {
@@ -351,9 +449,9 @@
                             <i class="icon-bars"></i>
                         </button>
 
-                        <a href="{{ route('book') }}" class="logo">
-                            <img src="{{ asset('assets/book/images/bookstore-logo.svg') }}" alt="Bookstore Logo" width="150"
-                                height="33">
+                        <a href="{{ route('book') }}" class="logo" style="display:inline-flex;align-items:center;">
+                            <img src="{{ asset('assets/book/images/mbook-logo.png') }}" alt="MBOOK Logo"
+                                style="height:52px;width:auto;object-fit:contain;">
                         </a>
                     </div><!-- End .header-left -->
 
@@ -1579,17 +1677,17 @@
                     <div class="row">
                         <div class="col-lg-5 col-md-6">
                             <div class="widget widget-about">
-                                <a href="{{ route('book') }}" class="footer-logo">
-                                    <img src="{{ asset('assets/book/images/bookstore-logo.svg') }}" alt="Bookstore" width="150"
-                                        height="33" style="width: 15rem; height: auto;">
+                                <a href="{{ route('book') }}" class="footer-logo" style="display:inline-block;margin-bottom:1.2rem;">
+                                    <img src="{{ asset('assets/book/images/mbook-logo.png') }}" alt="MBOOK"
+                                        style="height:7.4rem;width:auto;object-fit:contain;">
                                 </a>
-                                <p>Praesent dapibus, neque id cursus ucibus, tortor neque egestas augue, eu vulputate
-                                    magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan
-                                    porttitor, facilisis luctus, metus.</p>
+                                <p>Welcome to Bookstore — your trusted online bookshop offering quality reads,
+                                    curated collections, and easy ordering. Have a question about a book or an order?
+                                    Email us at <a href="mailto:prumrathana701@gmail.com">prumrathana701@gmail.com</a>.</p>
                                 <div class="widget-about-info">
                                     <div class="footer-contact">
-                                        <span class="widget-about-title">Got Question? Call us 24/7</span>
-                                        <a href="tel:+0123456789">+0123 456 789</a>
+                                        <span class="widget-about-title">Got a Question? Call us</span>
+                                        <a href="tel:+85500000000">+855 00 000 000</a>
                                     </div>
                                     <div class="footer-payment">
                                         <span class="widget-about-title">Payment Method</span>
@@ -1605,11 +1703,11 @@
                             <div class="widget">
                                 <h4 class="widget-title">Information</h4>
                                 <ul class="widget-list">
-                                    <li><a href="#">About Molla</a></li>
-                                    <li><a href="#">How to shop on Molla</a></li>
+                                    <li><a href="#">About Bookstore</a></li>
+                                    <li><a href="#">How to Order</a></li>
                                     <li><a href="#">FAQ</a></li>
-                                    <li><a href="#">Contact us</a></li>
-                                    <li><a href="#">Log in</a></li>
+                                    <li><a href="mailto:prumrathana701@gmail.com">Contact us</a></li>
+                                    <li><a href="{{ route('login') }}">Log in</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -1632,11 +1730,11 @@
                             <div class="widget">
                                 <h4 class="widget-title">My Account</h4>
                                 <ul class="widget-list">
-                                    <li><a href="#">Sign In</a></li>
+                                    <li><a href="{{ route('login') }}">Sign In</a></li>
+                                    <li><a href="{{ route('register') }}">Sign Up</a></li>
                                     <li><a href="#">View Cart</a></li>
                                     <li><a href="#">My Wishlist</a></li>
-                                    <li><a href="#">Track My Order</a></li>
-                                    <li><a href="#">Help</a></li>
+                                    <li><a href="mailto:prumrathana701@gmail.com">Help</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -1646,7 +1744,7 @@
 
             <div class="footer-bottom">
                 <div class="container">
-                    <p class="footer-copyright">Copyright © 2019 Molla Store. All Rights Reserved.</p>
+                    <p class="footer-copyright" style="margin-right: 1.6rem;">Copyright © {{ date('Y') }} Bookstore. All Rights Reserved. Developed by <strong>Prum Rathna</strong>.</p>
                     <ul class="footer-menu">
                         <li><a href="#">Terms Of Use</a></li>
                         <li><a href="#">Privacy Policy</a></li>
@@ -1851,20 +1949,20 @@
     <div class="container newsletter-popup-container mfp-hide" id="newsletter-popup-form">
         <div class="row justify-content-center">
             <div class="col-10">
-                <div class="row no-gutters bg-white newsletter-popup-content">
+                <div class="row no-gutters bg-white newsletter-popup-content" style="border-radius: 14px; overflow: hidden;">
                     <div class="col-xl-3-5col col-lg-7 banner-content-wrap">
                         <div class="banner-content text-center">
-                            <img src="assets/book/images/popup/newsletter/logo.png" class="logo" alt="logo" width="60"
-                                height="15">
-                            <h2 class="banner-title">get <span>25<light>%</light></span> off</h2>
-                            <p>Subscribe to the Molla eCommerce newsletter to receive timely updates from your favorite
-                                products.</p>
+                            <img src="{{ asset('assets/book/images/mbook-logo.png') }}" class="logo" alt="MBOOK"
+                                style="height: 64px; width: auto; margin: 0 auto 1.4rem; object-fit: contain;">
+                            <h2 class="banner-title">get <span style="color: #2f4be0;">25<light>%</light></span> off</h2>
+                            <p>Subscribe to the MBOOK newsletter to receive timely updates on new arrivals, special offers,
+                                and your favorite books.</p>
                             <form action="#">
                                 <div class="input-group input-group-round">
                                     <input type="email" class="form-control form-control-white"
-                                        placeholder="Your Email Address" aria-label="Email Adress" required>
+                                        placeholder="Your Email Address" aria-label="Email Address" required>
                                     <div class="input-group-append">
-                                        <button class="btn" type="submit"><span>go</span></button>
+                                        <button class="btn" type="submit" style="background: #0b1026; border-color: #0b1026;"><span>go</span></button>
                                     </div><!-- .End .input-group-append -->
                                 </div><!-- .End .input-group -->
                             </form>
@@ -1875,9 +1973,11 @@
                             </div><!-- End .custom-checkbox -->
                         </div>
                     </div>
-                    <div class="col-xl-2-5col col-lg-5 ">
-                        <img src="assets/book/images/popup/newsletter/img-1.jpg" class="newsletter-img"
-                            alt="newsletter">
+                    <div class="col-xl-2-5col col-lg-5 d-flex align-items-center justify-content-center"
+                        style="background: linear-gradient(145deg, #f2f4ff 0%, #e4e9ff 100%); padding: 2rem;">
+                        <img src="{{ asset('assets/products/8a99151b-eeff-4ed8-bb4e-c4efa6a36f4f.jpg') }}"
+                            class="newsletter-img" alt="MBOOK Featured Book Collection"
+                            style="max-height: 360px; width: 100%; object-fit: contain; border-radius: 10px;">
                     </div>
                 </div>
             </div>
