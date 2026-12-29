@@ -17,6 +17,10 @@ php artisan migrate
 
 To deliver verification and password-reset messages through Gmail, enable 2-Step Verification on the sending Google account and create a Google App Password. Set `MAIL_USERNAME` to that Gmail address, `MAIL_PASSWORD` to the App Password, and `MAIL_FROM_ADDRESS` to the same address in `.env`. The SMTP host, port, and TLS settings are prefilled in `.env.example`. Never commit `.env` or your App Password. After changing mail settings, run `php artisan config:clear`.
 
+## Repository status
+
+The project is maintained by Prum Rathna.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
