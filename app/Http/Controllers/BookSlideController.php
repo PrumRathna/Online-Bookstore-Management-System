@@ -100,7 +100,7 @@ class BookSlideController extends Controller
     private function deleteManagedImage(string $path): void
     {
         if (Str::startsWith($path, 'assets/slides/')) {
-            File::delete(public_path($path));
+            File::delete(public_path('assets/slides/' . basename($path)));
         }
     }
 

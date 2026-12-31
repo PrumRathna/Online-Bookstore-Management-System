@@ -1,22 +1,24 @@
 @extends('shared.layout_dashboard')
+@section('title', 'Books Inventory')
 @section('content')
 
     <main class="app-main">
         <!--begin::App Content Header-->
-        <div class="app-content-header">
+        <div class="app-content-header py-3">
             <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <h1 class="mb-0 fs-3">Products</h1>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Books Inventory</h1>
+                        <div class="d-flex flex-wrap gap-2 small">
+                            <span class="badge bg-body-secondary text-body border fw-normal">{{ number_format($totalCount ?? $products->total()) }} Total</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-normal">{{ number_format($lowStockCount ?? 0) }} Low Stock</span>
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle fw-normal">{{ number_format($outOfStockCount ?? 0) }} Out of Stock</span>
+                        </div>
                     </div>
-                    <div class="col-sm-6">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb float-sm-end">
-                                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Products</li>
-                            </ol>
-                        </nav>
-                    </div>
+                    <button type="button" class="btn btn-primary btn-sm fw-semibold" data-bs-toggle="modal"
+                        data-bs-target="#addProductModal">
+                        <i class="bi bi-plus-lg me-1"></i> Add Book
+                    </button>
                 </div>
             </div>
         </div>
@@ -27,22 +29,64 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="card mb-4">
-                            <div class="card-header d-flex justify-content-between align-items-center">
-                                <h3 class="card-title">Product List</h3>
-                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                    data-bs-target="#addProductModal">
-                                    <i class="bi bi-plus-lg me-1"></i> Add New
-                                </button>
+                        <div class="card border-0 shadow-sm mb-4">
+                            <!-- Inline Filter Bar -->
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="Filter by stock">
+                                        <a href="{{ route('products', array_filter(['q' => $searchQuery ?? null, 'category' => $selectedCategoryId ?? null])) }}"
+                                           class="btn {{ empty($selectedStock) ? 'btn-dark' : 'btn-outline-secondary' }}">
+                                            All ({{ $totalCount ?? $products->total() }})
+                                        </a>
+                                        <a href="{{ route('products', array_filter(['stock' => 'in', 'q' => $searchQuery ?? null, 'category' => $selectedCategoryId ?? null])) }}"
+                                           class="btn {{ ($selectedStock ?? '') === 'in' ? 'btn-success' : 'btn-outline-secondary' }}">
+                                            In Stock
+                                        </a>
+                                        <a href="{{ route('products', array_filter(['stock' => 'low', 'q' => $searchQuery ?? null, 'category' => $selectedCategoryId ?? null])) }}"
+                                           class="btn {{ ($selectedStock ?? '') === 'low' ? 'btn-warning' : 'btn-outline-secondary' }}">
+                                            Low Stock ({{ $lowStockCount ?? 0 }})
+                                        </a>
+                                        <a href="{{ route('products', array_filter(['stock' => 'out', 'q' => $searchQuery ?? null, 'category' => $selectedCategoryId ?? null])) }}"
+                                           class="btn {{ ($selectedStock ?? '') === 'out' ? 'btn-danger' : 'btn-outline-secondary' }}">
+                                            Out ({{ $outOfStockCount ?? 0 }})
+                                        </a>
+                                    </div>
+
+                                    <form method="GET" action="{{ route('products') }}" class="d-flex flex-wrap align-items-center gap-2 mb-0">
+                                        @if (! empty($selectedStock))
+                                            <input type="hidden" name="stock" value="{{ $selectedStock }}">
+                                        @endif
+                                        <select name="category" class="form-select form-select-sm" style="width: 170px;" onchange="this.form.submit()">
+                                            <option value="">All categories</option>
+                                            @foreach ($categories as $category)
+                                                <option value="{{ $category->cateid }}" @selected(($selectedCategoryId ?? null) === (int) $category->cateid)>
+                                                    {{ $category->catetitle }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <div class="input-group input-group-sm" style="width: 220px;">
+                                            <input type="search" name="q" value="{{ $searchQuery ?? '' }}" class="form-control"
+                                                   placeholder="Title, author, ISBN...">
+                                            <button class="btn btn-outline-secondary" type="submit" aria-label="Search">
+                                                <i class="bi bi-search"></i>
+                                            </button>
+                                        </div>
+                                        @if (! empty($searchQuery) || ! empty($selectedCategoryId) || ! empty($selectedStock))
+                                            <a href="{{ route('products') }}" class="btn btn-sm btn-link text-decoration-none px-1">Reset</a>
+                                        @endif
+                                    </form>
+                                </div>
                             </div>
-                            <!-- /.card-header -->
 
                             @if (session('success'))
-                                <div class="alert alert-success mb-0 rounded-0">{{ session('success') }}</div>
+                                <div class="alert alert-success alert-dismissible fade show mb-0 rounded-0 py-2 px-3 small" role="status">
+                                    <i class="bi bi-check-circle me-1"></i> {{ session('success') }}
+                                    <button type="button" class="btn-close btn-sm py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
                             @endif
 
                             @if ($errors->any())
-                                <div class="alert alert-danger mb-0 rounded-0">
+                                <div class="alert alert-danger mb-0 rounded-0 py-2 px-3 small">
                                     <ul class="mb-0">
                                         @foreach ($errors->all() as $error)
                                             <li>{{ $error }}</li>
@@ -52,74 +96,105 @@
                             @endif
 
                             <div class="card-body p-0">
-                                <table class="table table-striped align-middle">
-                                    <thead>
-                                        <tr>
-                                            <th style="width: 10px">#</th>
-                                            <th style="width: 180px">Images</th>
-                                            <th>Product Name</th>
-                                            <th>Category</th>
-                                            <th>Price</th>
-                                            <th>Stock</th>
-                                            <th style="width: 220px">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse ($products as $index => $product)
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="table-light small text-uppercase">
                                             <tr>
-                                                <td>{{ $products->firstItem() + $index }}.</td>
-                                                <td>
-                                                    <div class="d-flex gap-1">
-                                                        @foreach (['img1', 'img2', 'img3', 'img4'] as $imageField)
-                                                            @if ($product->{$imageField})
-                                                                <img src="{{ asset($product->{$imageField}) }}"
-                                                                    alt="{{ $product->proname }}" class="rounded"
-                                                                    style="width:36px;height:36px;object-fit:cover;">
-                                                            @endif
-                                                        @endforeach
-                                                    </div>
-                                                </td>
-                                                <td>{{ $product->proname }}</td>
-                                                <td>{{ optional($product->category)->catetitle ?? 'N/A' }}</td>
-                                                <td>${{ number_format($product->price, 2) }}</td>
-                                                <td>
-                                                    {{ $product->qty }}
-                                                    @if ($product->qty <= 0)
-                                                        <span class="badge text-bg-danger ms-1">Out</span>
-                                                    @elseif ($product->qty <= 5)
-                                                        <span class="badge text-bg-warning ms-1">Low</span>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    <a href="{{ route('product.show', $product) }}"
-                                                        class="btn btn-info btn-sm">Details</a>
-                                                    <button type="button" class="btn btn-primary btn-sm"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#editProductModal-{{ $product->proid }}">
-                                                        Edit
-                                                    </button>
-                                                    <form action="{{ url('/products/' . $product->proid) }}" method="POST"
-                                                        class="d-inline" onsubmit="return confirm('Delete this product?');">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm">
-                                                            Del
+                                                <th class="ps-3" style="width: 44px">#</th>
+                                                <th>Book</th>
+                                                <th>Category</th>
+                                                <th>Price</th>
+                                                <th class="text-center">Stock Control</th>
+                                                <th class="text-end pe-3" style="width: 190px">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse ($products as $index => $product)
+                                                <tr>
+                                                    <td class="ps-3 text-secondary">{{ $products->firstItem() + $index }}.</td>
+                                                    <td>
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <img src="{{ $product->img1 ? asset($product->img1) : asset('assets/book/images/demos/demo-11/products/product-1.jpg') }}"
+                                                                 alt="{{ $product->proname }}"
+                                                                 class="rounded border flex-shrink-0"
+                                                                 style="width: 40px; height: 52px; object-fit: cover;">
+                                                            <div class="min-w-0">
+                                                                <div class="fw-semibold">{{ $product->proname }}</div>
+                                                                <small class="text-secondary">
+                                                                    {{ $product->author ?: 'No author' }}
+                                                                    @if ($product->isbn)
+                                                                        &middot; ISBN: {{ $product->isbn }}
+                                                                    @endif
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge bg-body-secondary text-body border fw-normal">
+                                                            {{ optional($product->category)->catetitle ?? 'N/A' }}
+                                                        </span>
+                                                    </td>
+                                                    <td class="fw-semibold text-nowrap">${{ number_format((float) $product->price, 2) }}</td>
+                                                    <td class="text-center text-nowrap">
+                                                        <div class="d-inline-flex align-items-center gap-1">
+                                                            <form method="POST" action="{{ route('product.stock.update', $product) }}" class="d-inline">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <input type="hidden" name="delta" value="-1">
+                                                                <button type="submit" class="btn btn-sm btn-outline-secondary py-0 px-2" title="Decrease stock" @disabled($product->qty <= 0)>−</button>
+                                                            </form>
+                                                            <span class="badge {{ $product->qty <= 0 ? 'text-bg-danger' : ($product->qty <= 5 ? 'text-bg-warning' : 'text-bg-success') }}" style="min-width: 38px;">
+                                                                {{ $product->qty }}
+                                                            </span>
+                                                            <form method="POST" action="{{ route('product.stock.update', $product) }}" class="d-inline">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <input type="hidden" name="delta" value="1">
+                                                                <button type="submit" class="btn btn-sm btn-outline-secondary py-0 px-2" title="Increase stock">+</button>
+                                                            </form>
+                                                            <form method="POST" action="{{ route('product.stock.update', $product) }}" class="d-inline">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <input type="hidden" name="delta" value="5">
+                                                                <button type="submit" class="btn btn-sm btn-outline-primary py-0 px-2" title="Restock 5 copies">+5</button>
+                                                            </form>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end pe-3 text-nowrap">
+                                                        <a href="{{ route('product.show', $product) }}"
+                                                            class="btn btn-outline-secondary btn-sm py-0 px-2" title="View">
+                                                            <i class="bi bi-eye"></i>
+                                                        </a>
+                                                        <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#editProductModal-{{ $product->proid }}" title="Edit">
+                                                            <i class="bi bi-pencil"></i> Edit
                                                         </button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="7" class="text-center py-4">No products found.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
+                                                        <form action="{{ url('/products/' . $product->proid) }}" method="POST"
+                                                            class="d-inline" onsubmit="return confirm('Delete this book?');">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2" title="Delete">
+                                                                <i class="bi bi-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="6" class="text-center py-5 text-secondary">
+                                                        No books found matching your filters.
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                             <!-- /.card-body -->
 
                             @if ($products->hasPages())
-                                <div class="card-footer">
+                                <div class="card-footer bg-transparent">
                                     {{ $products->links('pagination::bootstrap-5') }}
                                 </div>
                             @endif

@@ -14,9 +14,6 @@ use App\Http\Controllers\ResetPasswordLinkController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/about/index', [AboutController::class, 'index']);
-Route::get('/about/create', [AboutController::class, 'create']);
-
 Route::redirect('/', '/book');
 
 Route::middleware('guest')->group(function () {
@@ -24,12 +21,18 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.authenticate');
 
     Route::get('/register', [RegistrationController::class, 'create'])->name('register');
-    Route::post('/register', [RegistrationController::class, 'store'])->name('register.store');
+    Route::post('/register', [RegistrationController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('register.store');
 
     Route::get('/forgot-password', [ResetPasswordLinkController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [ResetPasswordLinkController::class, 'store'])->name('password.email');
+    Route::post('/forgot-password', [ResetPasswordLinkController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.update');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.update');
 });
 
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
@@ -63,6 +66,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::get('/products/{product}', [ProductController::class, 'show'])->name('product.show');
     Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('product.edit');
     Route::put('/products/{product}', [ProductController::class, 'update'])->name('product.update');
+    Route::patch('/products/{product}/stock', [ProductController::class, 'updateStock'])->name('product.stock.update');
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
 
     Route::get('/users', [UserController::class, 'index'])->name('users');
@@ -71,38 +75,48 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
 
 Route::get('/book', [BookController::class, 'home'])->name('book');
 Route::get('/book/product/{product}', [BookController::class, 'show'])->name('book.product.show');
-Route::post('/book/cart/{product}', [BookController::class, 'addToCart'])->name('book.cart.add');
-
-Route::get('/lesson1', function () {
-    $data = [
-        'title' => 'My Coding',
-        'isLogin' => false,
-    ];
-
-    return view('lesson1', $data);
+Route::middleware('throttle:30,1')->group(function () {
+    Route::post('/book/cart/{product}', [BookController::class, 'addToCart'])->name('book.cart.add');
+    Route::delete('/book/cart/{product}', [BookController::class, 'removeFromCart'])->name('book.cart.remove');
+    Route::delete('/book/cart', [BookController::class, 'clearCart'])->name('book.cart.clear');
 });
-Route::get('/loop', function () {
-    $data = [
-        ['title' => 'Oppo', 'price' => 12],
-        ['title' => 'Data', 'price' => 42],
-        ['title' => 'Dell', 'price' => 1771],
-        ['title' => 'Apple', 'price' => 13],
-    ];
 
-    return view('loop', ['data' => $data]);
-});
-Route::get('/fruits', function () {
-    $data = [
-        ['item' => 'Apple', 'qty' => 30, 'price' => 3.80, 'discount' => 0.10],
-        ['item' => 'Banana', 'qty' => 35, 'price' => 2.29, 'discount' => 0.25],
-        ['item' => 'Mango', 'qty' => 20, 'price' => 1.75, 'discount' => 0.30],
-    ];
+if (app()->environment(['local', 'testing'])) {
+    Route::get('/about/index', [AboutController::class, 'index']);
+    Route::get('/about/create', [AboutController::class, 'create']);
 
-    // Calculate totals
-    foreach ($data as &$row) {
-        $subtotal = $row['qty'] * $row['price'];
-        $row['total'] = $subtotal - ($subtotal * $row['discount']);
-    }
+    Route::get('/lesson1', function () {
+        $data = [
+            'title' => 'My Coding',
+            'isLogin' => false,
+        ];
 
-    return view('fruits', ['data' => $data]);
-});
+        return view('lesson1', $data);
+    });
+
+    Route::get('/loop', function () {
+        $data = [
+            ['title' => 'Oppo', 'price' => 12],
+            ['title' => 'Data', 'price' => 42],
+            ['title' => 'Dell', 'price' => 1771],
+            ['title' => 'Apple', 'price' => 13],
+        ];
+
+        return view('loop', ['data' => $data]);
+    });
+
+    Route::get('/fruits', function () {
+        $data = [
+            ['item' => 'Apple', 'qty' => 30, 'price' => 3.80, 'discount' => 0.10],
+            ['item' => 'Banana', 'qty' => 35, 'price' => 2.29, 'discount' => 0.25],
+            ['item' => 'Mango', 'qty' => 20, 'price' => 1.75, 'discount' => 0.30],
+        ];
+
+        foreach ($data as &$row) {
+            $subtotal = $row['qty'] * $row['price'];
+            $row['total'] = $subtotal - ($subtotal * $row['discount']);
+        }
+
+        return view('fruits', ['data' => $data]);
+    });
+}

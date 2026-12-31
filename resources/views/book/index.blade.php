@@ -1,53 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
-<!-- molla/index-11.html  22 Nov 2019 09:58:23 GMT -->
-
 <head>
     <meta charset="UTF-8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Book Stores</title>
-    <meta name="keywords" content="HTML5 Template">
-    <meta name="description" content="BOOK STORE - Bootstrap eCommerce Template">
-    <meta name="author" content="p-themes">
+    <title>MBOOK — Online Bookstore</title>
+    <meta name="description" content="MBOOK — Curated online bookstore for quality books, fast discovery, and easy ordering.">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/book/images/icons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/book/images/icons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/book/images/icons/favicon-16x16.png">
-
-
-
-    
-    <link rel="manifest" href="assets/book/images/icons/site.html">
-    <link rel="mask-icon" href="assets/book/images/icons/safari-pinned-tab.svg" color="#666666">
-    <link rel="shortcut icon" href="assets/book/images/icons/favicon.ico">
-    <meta name="apple-mobile-web-app-title" content="BOOK STORE">
-    <meta name="application-name" content="BOOK STORE">
-    <meta name="msapplication-TileColor" content="#cc9966">
-    <meta name="msapplication-config" content="assets/book/images/icons/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="assets/vendor/line-awesome/line-awesome/line-awesome/css/line-awesome.min.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/book/images/icons/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/book/images/icons/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/book/images/icons/favicon-16x16.png') }}">
+    <link rel="shortcut icon" href="{{ asset('assets/book/images/icons/favicon.ico') }}">
+    <meta name="theme-color" content="#0b1026">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/line-awesome/line-awesome/line-awesome/css/line-awesome.min.css') }}">
     <!-- Plugins CSS File -->
-    <link rel="stylesheet" href="assets/book/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/book/css/plugins/owl-carousel/owl.carousel.css">
-    <link rel="stylesheet" href="assets/book/css/plugins/magnific-popup/magnific-popup.css">
+    <link rel="stylesheet" href="{{ asset('assets/book/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/book/css/plugins/owl-carousel/owl.carousel.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/book/css/plugins/magnific-popup/magnific-popup.css') }}">
     <!-- Main CSS File -->
-    <link rel="stylesheet" href="assets/book/css/style.css">
-    <link rel="stylesheet" href="assets/book/css/plugins/nouislider/nouislider.css">
-    <link rel="stylesheet" href="assets/book/css/demos/demo-11.css">
+    <link rel="stylesheet" href="{{ asset('assets/book/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/book/css/plugins/nouislider/nouislider.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/book/css/demos/demo-11.css') }}">
     <style>
+        :root {
+            --mbook-navy: #0b1026;
+            --mbook-indigo: #2f4be0;
+            --mbook-indigo-soft: #eef2ff;
+            --mbook-teal: #0d9488;
+            --mbook-ink: #1a1d26;
+            --mbook-slate: #5c606c;
+            --mbook-paper: #f6f4ef;
+            --mbook-rule: #e6e3dc;
+            --mbook-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        body {
+            background: #fff;
+            color: var(--mbook-ink);
+        }
+
+        /* Header & Bookstore Navbar */
+        .header-7 .header-middle {
+            border-bottom: 1px solid #e6eaf5;
+            background: #fff;
+        }
+
+        .main-nav .menu > li > a {
+            color: var(--mbook-navy);
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+
+        .main-nav .menu > li:hover > a,
+        .main-nav .menu > li.active > a {
+            color: var(--mbook-indigo) !important;
+        }
+
+        .main-nav .menu ul li a:hover {
+            color: var(--mbook-indigo);
+        }
+
+        .menu-category-list {
+            min-width: 24rem;
+            max-height: 36rem;
+            overflow-y: auto;
+        }
+
+        .menu-category-link {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+        }
+
+        .menu-cat-count {
+            display: inline-flex;
+            min-width: 2.2rem;
+            height: 2rem;
+            align-items: center;
+            justify-content: center;
+            padding: 0 .6rem;
+            border-radius: 999px;
+            background: var(--mbook-indigo-soft);
+            color: var(--mbook-indigo);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .book-auth-actions {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            margin-right: 1.2rem;
+        }
+
+        .book-auth-actions .btn {
+            padding: .75rem 1.4rem;
+            border-radius: 999px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .book-auth-actions .btn-primary,
+        .book-btn-navy {
+            border-color: var(--mbook-navy) !important;
+            background: var(--mbook-navy) !important;
+            color: #fff !important;
+        }
+
+        .book-auth-actions .btn-primary:hover,
+        .book-btn-navy:hover {
+            border-color: var(--mbook-indigo) !important;
+            background: var(--mbook-indigo) !important;
+            color: #fff !important;
+        }
+
+        .book-auth-actions .btn-outline-primary-2 {
+            border-color: var(--mbook-indigo) !important;
+            color: var(--mbook-indigo) !important;
+            background: transparent !important;
+        }
+
+        .book-auth-actions .btn-outline-primary-2:hover {
+            background: var(--mbook-indigo) !important;
+            color: #fff !important;
+        }
+
+        .header-search .search-toggle:hover,
+        .header-search .search-toggle.active,
+        .cart-dropdown:hover .dropdown-toggle,
+        .cart-dropdown.show .dropdown-toggle {
+            color: var(--mbook-indigo) !important;
+        }
+
+        .cart-dropdown .cart-count {
+            background: var(--mbook-indigo) !important;
+            transition: transform .2s ease;
+        }
+
+        @keyframes cartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.42); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-count.is-popping {
+            animation: cartPop .38s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .book-cart-remove {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: .2rem .55rem;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .book-cart-remove:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .book-cart-clear {
+            padding: .75rem 1.2rem;
+            border: 1px solid #d5dcf5;
+            border-radius: 999px;
+            background: #fff;
+            color: var(--mbook-slate);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .book-cart-clear:hover {
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+
+        .book-cart-empty {
+            margin: 0;
+            padding: 1.5rem;
+            color: var(--mbook-slate);
+            text-align: center;
+        }
+
+        /* Hero Slider */
         .intro-slider-container,
         .intro-slide {
-            height: clamp(280px, 30vw, 440px);
+            height: clamp(290px, 31vw, 450px);
         }
 
         .intro-slide {
             position: relative;
             overflow: hidden;
-            background-color: #eee;
+            background: linear-gradient(135deg, #0b1026 0%, #1c2d6e 58%, #2f4be0 100%);
             background-image: none !important;
         }
 
@@ -58,46 +216,587 @@
             height: 100%;
             object-fit: contain;
             object-position: center;
+            transition: transform 6s ease-out;
+        }
+
+        .owl-item.active .intro-slide-image {
+            transform: scale(1.03);
+        }
+
+        .intro-slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(11, 16, 38, .72) 0%, rgba(11, 16, 38, .35) 55%, rgba(11, 16, 38, .12) 100%);
+            pointer-events: none;
         }
 
         .intro-slide .intro-content {
             position: relative;
-            z-index: 1;
+            z-index: 2;
         }
 
-        .intro-slide .intro-title,
         .intro-slide .intro-subtitle {
-            color: #ffeb3b;
+            color: #93c5fd !important;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
         }
 
-        .book-auth-actions {
+        .intro-slide .intro-title {
+            font-family: var(--mbook-serif);
+            color: #fff;
+            text-shadow: 0 .4rem 1.8rem rgba(0, 0, 0, .28);
+        }
+
+        .intro-slide .btn-outline-primary-2 {
+            border-color: #fff;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            backdrop-filter: blur(6px);
+        }
+
+        .intro-slide .btn-outline-primary-2:hover {
+            border-color: #fff;
+            background: #fff;
+            color: var(--mbook-navy);
+        }
+
+        /* Editorial Bookstore Filter Bar (Restored Isotope + Slide Drawer) */
+        .bookstore-catalog {
+            padding-top: 2.8rem;
+            padding-bottom: 4.5rem;
+        }
+
+        .toolbox-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.6rem 2.4rem;
+            padding: 1.6rem 0 1.4rem;
+            margin-bottom: 2.6rem;
+            border-top: 1px solid var(--mbook-rule);
+            border-bottom: 1px solid var(--mbook-rule);
+        }
+
+        .toolbox-filter .toolbox-left {
             display: flex;
             align-items: center;
-            gap: .6rem;
-            margin-right: 1.5rem;
+            gap: 2.4rem;
+            flex-wrap: wrap;
         }
 
-        .book-auth-actions .btn {
-            white-space: nowrap;
+        .toolbox-filter .filter-toggler {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            color: var(--mbook-ink);
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color .2s ease;
         }
 
-        @media (max-width: 575.98px) {
-            .intro-slider-container,
-            .intro-slide {
-                height: 280px;
-            }
-
-            .book-auth-actions {
-                gap: .3rem;
-                margin-right: .7rem;
-            }
-
-            .book-auth-actions .btn {
-                padding: .7rem .8rem;
-                font-size: 1.1rem;
-            }
+        .toolbox-filter .filter-toggler:hover,
+        .toolbox-filter .filter-toggler.active {
+            color: var(--mbook-indigo);
         }
 
+        .toolbox-filter .filter-toggler::before {
+            transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .editorial-search-form {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            border-bottom: 1px solid #cfcac0;
+            transition: border-color .25s ease;
+        }
+
+        .editorial-search-form:focus-within {
+            border-color: var(--mbook-navy);
+        }
+
+        .editorial-search-input {
+            width: 21rem;
+            padding: .45rem .6rem .45rem 0;
+            border: 0;
+            background: transparent;
+            color: var(--mbook-ink);
+            font-size: 1.35rem;
+            outline: none;
+        }
+
+        .editorial-search-input::placeholder {
+            color: #938e83;
+            font-style: italic;
+        }
+
+        .editorial-search-btn {
+            padding: .3rem .2rem .3rem .6rem;
+            border: 0;
+            background: transparent;
+            color: var(--mbook-slate);
+            font-size: 1.55rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .editorial-search-btn:hover {
+            color: var(--mbook-navy);
+            transform: scale(1.1);
+        }
+
+        /* Animated Editorial Underline Category Tabs */
+        .toolbox-filter .nav-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .4rem 2.2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .toolbox-filter .nav-filter li {
+            margin: 0;
+        }
+
+        .toolbox-filter .nav-filter a {
+            position: relative;
+            display: inline-flex;
+            align-items: baseline;
+            gap: .35rem;
+            padding: .45rem 0;
+            border: 0;
+            background: transparent;
+            color: var(--mbook-slate);
+            font-size: 1.38rem;
+            font-weight: 500;
+            letter-spacing: .01em;
+            text-decoration: none;
+            transition: color .22s ease;
+        }
+
+        .toolbox-filter .nav-filter a::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--mbook-navy);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .toolbox-filter .nav-filter a:hover,
+        .toolbox-filter .nav-filter li.active a {
+            color: var(--mbook-navy);
+        }
+
+        .toolbox-filter .nav-filter li.active a {
+            font-weight: 700;
+        }
+
+        .toolbox-filter .nav-filter a:hover::after,
+        .toolbox-filter .nav-filter li.active a::after {
+            transform: scaleX(1);
+        }
+
+        .tab-count {
+            color: #969084;
+            font-size: 1.08rem;
+            font-weight: 400;
+            vertical-align: super;
+        }
+
+        .toolbox-filter .nav-filter li.active a .tab-count {
+            color: var(--mbook-indigo);
+            font-weight: 600;
+        }
+
+        /* Active Filter Info Row */
+        .editorial-filter-note {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin: -1.4rem 0 2.4rem;
+            color: var(--mbook-slate);
+            font-size: 1.32rem;
+            font-style: italic;
+        }
+
+        .editorial-filter-note a {
+            color: var(--mbook-indigo);
+            font-style: normal;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Slide-down Filter Drawer (powered by demo-11.js) */
+        .widget-filter-area {
+            display: none;
+            margin: -.8rem 0 3.2rem;
+            padding: 2.6rem 2.8rem 2.2rem;
+            border: 1px solid var(--mbook-rule);
+            border-radius: 4px;
+            background: #fbfaf7;
+        }
+
+        .widget-filter-area .widget-filter-clear {
+            float: right;
+            color: var(--mbook-indigo);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .widget-filter-area .widget-title {
+            margin-bottom: 1.4rem;
+            color: var(--mbook-ink);
+            font-family: var(--mbook-serif);
+            font-size: 1.65rem;
+            font-weight: 600;
+        }
+
+        .widget-filter-area .custom-control-label {
+            color: var(--mbook-slate);
+            font-size: 1.35rem;
+            cursor: pointer;
+        }
+
+        .widget-filter-area .item-count {
+            color: #938e83;
+            font-size: 1.2rem;
+        }
+
+        .widget-filter-area .noUi-connect {
+            background: var(--mbook-indigo);
+        }
+
+        .widget-filter-area .noUi-handle {
+            border-color: var(--mbook-indigo);
+        }
+
+        /* Isotope Grid + Editorial Book Cards with Realistic 3D Hardcover Hover */
+        .products-container {
+            margin-left: -1.3rem;
+            margin-right: -1.3rem;
+            min-height: 24rem;
+        }
+
+        .products-container .product-item {
+            padding-left: 1.3rem;
+            padding-right: 1.3rem;
+            margin-bottom: 3.6rem;
+        }
+
+        .editorial-book-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .editorial-book-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .book-stage {
+            position: relative;
+            display: flex;
+            aspect-ratio: 3 / 4;
+            align-items: center;
+            justify-content: center;
+            padding: 2.2rem 2rem 2.4rem;
+            background: var(--mbook-paper);
+            overflow: hidden;
+            perspective: 950px;
+            transition: background-color .35s ease;
+        }
+
+        .editorial-book-card:hover .book-stage {
+            background: #efece4;
+        }
+
+        .book-cover-link {
+            position: relative;
+            display: flex;
+            width: 82%;
+            height: 92%;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            transform: translateY(0) rotateY(0deg) rotateZ(0deg);
+            transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s cubic-bezier(.22, 1, .36, 1);
+            box-shadow:
+                -4px 8px 18px rgba(11, 16, 38, .14),
+                -1px 2px 4px rgba(11, 16, 38, .12);
+            border-radius: 2px 4px 4px 2px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        /* Realistic book spine crease & page sheen */
+        .book-cover-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 14px;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, .22) 0%,
+                rgba(255, 255, 255, .28) 28%,
+                rgba(0, 0, 0, .08) 52%,
+                rgba(255, 255, 255, 0) 100%
+            );
+        }
+
+        .book-cover-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background: linear-gradient(115deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, 0) 42%);
+            opacity: 0;
+            transition: opacity .45s ease;
+        }
+
+        .editorial-book-card:hover .book-cover-link {
+            transform: translateY(-8px) rotateY(-9deg) rotateZ(-.6deg);
+            box-shadow:
+                10px 22px 32px rgba(11, 16, 38, .22),
+                2px 6px 10px rgba(11, 16, 38, .14);
+        }
+
+        .editorial-book-card:hover .book-cover-link::after {
+            opacity: 1;
+        }
+
+        .book-cover-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-corner-flag {
+            position: absolute;
+            top: 1.1rem;
+            left: 1.1rem;
+            z-index: 4;
+            padding: .25rem .75rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        .book-corner-flag.out-stock {
+            background: #1f2433;
+            color: #fff;
+        }
+
+        .book-corner-flag.low-stock {
+            background: #fff;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+        }
+
+        /* Slide-up quick add action inside book stage */
+        .book-quick-bar {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 5;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform .36s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+        }
+
+        .editorial-book-card:hover .book-quick-bar,
+        .editorial-book-card:focus-within .book-quick-bar {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .book-add-to-cart {
+            height: 4.1rem;
+            padding: 0 1.4rem;
+            border: 0;
+            background: var(--mbook-navy);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .book-add-to-cart:hover:not(:disabled) {
+            background: var(--mbook-indigo);
+        }
+
+        .book-add-to-cart:disabled {
+            background: #6b7280;
+            color: #f3f4f6;
+            cursor: not-allowed;
+        }
+
+        .book-quick-view {
+            display: inline-flex;
+            height: 4.1rem;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1.35rem;
+            border-left: 1px solid rgba(255, 255, 255, .18);
+            background: #141a35;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+
+        .book-quick-view:hover {
+            background: var(--mbook-indigo);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .editorial-book-meta {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            padding: 1.35rem .2rem 0;
+        }
+
+        .editorial-book-cat {
+            margin-bottom: .35rem;
+            color: #8b8579;
+            font-size: 1.12rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .editorial-book-title {
+            margin: 0 0 .25rem;
+            font-family: var(--mbook-serif);
+            font-size: 1.7rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--mbook-ink);
+        }
+
+        .editorial-book-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .editorial-book-title a:hover {
+            color: var(--mbook-indigo);
+        }
+
+        .editorial-book-author {
+            margin: 0 0 .65rem;
+            color: var(--mbook-slate);
+            font-size: 1.32rem;
+            font-style: italic;
+        }
+
+        .editorial-book-bottom {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: .8rem;
+            margin-top: auto;
+            padding-top: .5rem;
+            border-top: 1px solid #f0ede7;
+        }
+
+        .editorial-book-price {
+            color: var(--mbook-ink);
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+
+        .editorial-stock-text {
+            color: #0f766e;
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        .editorial-stock-text.is-low {
+            color: #b45309;
+        }
+
+        .editorial-stock-text.is-out {
+            color: #b91c1c;
+        }
+
+        .book-cart-feedback {
+            display: block;
+            min-height: 1.6rem;
+            margin-top: .35rem;
+            color: var(--mbook-teal);
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .book-cart-feedback.is-error {
+            color: #b91c1c;
+        }
+
+        .book-empty-state {
+            padding: 5.5rem 2rem;
+            margin-bottom: 4.5rem;
+            border-top: 1px solid var(--mbook-rule);
+            border-bottom: 1px solid var(--mbook-rule);
+            text-align: center;
+        }
+
+        .book-empty-state h3 {
+            margin-bottom: .6rem;
+            font-family: var(--mbook-serif);
+            color: var(--mbook-navy);
+            font-size: 2.3rem;
+        }
+
+        .book-empty-state p {
+            margin-bottom: 1.8rem;
+            color: var(--mbook-slate);
+            font-size: 1.45rem;
+        }
+
+        /* Footer */
         .book-footer .footer-newsletter {
             padding: 6rem 0 6.5rem;
             color: #4f5875;
@@ -121,10 +820,10 @@
 
         .book-footer .footer-newsletter .title {
             margin-bottom: .4rem;
+            font-family: var(--mbook-serif);
             color: #0f1324;
-            font-size: 2.4rem;
-            font-weight: 700;
-            letter-spacing: -.02em;
+            font-size: 2.6rem;
+            font-weight: 600;
         }
 
         .book-footer .footer-newsletter .title-desc {
@@ -150,12 +849,6 @@
             color: #0f1324;
             background: #fff;
             font-size: 1.4rem;
-            box-shadow: 0 .4rem 1.4rem rgba(15, 19, 36, .04);
-        }
-
-        .book-footer .newsletter-form .form-control:focus {
-            border-color: #2f4be0;
-            box-shadow: 0 0 0 .3rem rgba(47, 75, 224, .14);
         }
 
         .book-footer .newsletter-form .btn {
@@ -169,7 +862,6 @@
             font-size: 1.25rem;
             font-weight: 600;
             letter-spacing: .06em;
-            box-shadow: 0 .8rem 2rem rgba(11, 16, 38, .18);
             transition: background .18s ease, transform .18s ease;
         }
 
@@ -195,7 +887,6 @@
         .book-footer .widget-title {
             color: #0f1324;
             font-weight: 700;
-            letter-spacing: -.01em;
         }
 
         .book-footer .widget-list a {
@@ -236,10 +927,6 @@
         .book-footer .footer-contact > a {
             color: #2f4be0;
             font-weight: 600;
-        }
-
-        .book-footer .footer-contact > a:hover {
-            color: #0b1026;
         }
 
         .book-footer .footer-payments {
@@ -286,7 +973,26 @@
             color: #7c90ff;
         }
 
+        @media (max-width: 991.98px) {
+            .book-quick-bar {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
         @media (max-width: 767.98px) {
+            .toolbox-filter {
+                gap: 1.2rem;
+            }
+
+            .editorial-search-input {
+                width: 17rem;
+            }
+
+            .products-container .product-item {
+                margin-bottom: 2.6rem;
+            }
+
             .book-footer .footer-newsletter {
                 padding: 4rem 0 5rem;
             }
@@ -301,138 +1007,45 @@
             }
         }
 
-        .products-container .product-item {
-            margin-bottom: 2.4rem;
-        }
-
-        .products-container .product {
-            height: 100%;
-            padding: 1.2rem;
-            border: 1px solid #eee;
-            border-radius: .6rem;
-            background: #fff;
-            transition: box-shadow .2s ease, transform .2s ease;
-        }
-
-        .products-container .product:hover {
-            box-shadow: 0 .8rem 2.4rem rgba(0, 0, 0, .08);
-            transform: translateY(-.2rem);
-        }
-
-        .products-container .product-media {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 3 / 4;
-            margin: 0;
-            overflow: hidden;
-            border-radius: .4rem;
-            background: #f7f7f7;
-        }
-
-        .products-container .product-media > a {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .products-container .product-image {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .products-container .product-body {
-            display: flex;
-            min-height: 11rem;
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 1.4rem .2rem .2rem;
-        }
-
-        .products-container .product-cat {
-            margin-bottom: .4rem;
-            color: #888;
-            font-size: 1.2rem;
-        }
-
-        .products-container .product-title {
-            display: -webkit-box;
-            min-height: 3.6rem;
-            margin-bottom: .8rem;
-            overflow: hidden;
-            font-size: 1.45rem;
-            line-height: 1.3;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-        }
-
-        .products-container .product-price {
-            margin-bottom: .6rem;
-            color: #b87145;
-            font-size: 1.45rem;
-        }
-
-        .products-container .product-action {
-            margin-top: auto;
-        }
-
-        .products-container .product-action .btn-product {
-            color: #777;
-            font-size: 1.2rem;
-        }
-
-        .products-container .product-action .book-add-to-cart {
-            width: 100%;
-            padding: .9rem 1rem;
-            border: 1px solid #cc9966;
-            border-radius: .3rem;
-            background: #fff;
-            color: #b87145;
-            font: inherit;
-            font-size: 1.3rem;
-            cursor: pointer;
-        }
-
-        .products-container .product-action .book-add-to-cart:hover:not(:disabled) {
-            background: #cc9966;
-            color: #fff;
-        }
-
-        .products-container .product-action .book-add-to-cart:disabled {
-            border-color: #ddd;
-            color: #999;
-            cursor: not-allowed;
-        }
-
-        .book-cart-feedback {
-            display: block;
-            min-height: 1.8rem;
-            margin-top: .4rem;
-            color: #b87145;
-            font-size: 1.1rem;
-        }
-
-        .book-cart-empty {
-            margin: 0;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
         @media (max-width: 575.98px) {
-            .products-container .product-item {
-                margin-bottom: 1.6rem;
+            .intro-slider-container,
+            .intro-slide {
+                height: 270px;
             }
 
-            .products-container .product {
-                padding: .8rem;
+            .book-stage {
+                padding: 1.4rem 1.2rem 1.6rem;
             }
 
-            .products-container .product-body {
-                min-height: 10rem;
-                padding-top: 1rem;
+            .book-quick-view {
+                display: none;
+            }
+
+            .book-quick-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .book-auth-actions {
+                gap: .35rem;
+                margin-right: .6rem;
+            }
+
+            .book-auth-actions .btn {
+                padding: .55rem .9rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .editorial-book-card,
+            .book-cover-link,
+            .book-quick-bar,
+            .intro-slide-image,
+            .cart-count.is-popping {
+                transition: none !important;
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
             }
         }
     </style>
@@ -444,7 +1057,7 @@
             <div class="header-middle sticky-header">
                 <div class="container">
                     <div class="header-left">
-                        <button class="mobile-menu-toggler">
+                        <button class="mobile-menu-toggler" type="button" aria-label="Toggle mobile menu">
                             <span class="sr-only">Toggle mobile menu</span>
                             <i class="icon-bars"></i>
                         </button>
@@ -453,430 +1066,48 @@
                             <img src="{{ asset('assets/book/images/mbook-logo.png') }}" alt="MBOOK Logo"
                                 style="height:52px;width:auto;object-fit:contain;">
                         </a>
-                    </div><!-- End .header-left -->
+                    </div>
 
                     <div class="header-right">
-
-                        <nav class="main-nav">
+                        <nav class="main-nav" aria-label="Bookstore navigation">
                             <ul class="menu sf-arrows">
-                                <li class="megamenu-container active">
-                                    <a href="index.html" class="sf-with-ul">Home</a>
-
-                                    <div class="megamenu demo">
-                                        <div class="menu-col">
-                                            <div class="menu-title">Choose your demo</div><!-- End .menu-title -->
-
-                                            <div class="demo-list">
-                                                <div class="demo-item">
-                                                    <a href="index-1.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/1.jpg);"></span>
-                                                        <span class="demo-title">01 - furniture store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-2.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/2.jpg);"></span>
-                                                        <span class="demo-title">02 - furniture store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-3.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/3.jpg);"></span>
-                                                        <span class="demo-title">03 - electronic store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-4.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/4.jpg);"></span>
-                                                        <span class="demo-title">04 - electronic store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-5.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/5.jpg);"></span>
-                                                        <span class="demo-title">05 - fashion store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-6.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/6.jpg);"></span>
-                                                        <span class="demo-title">06 - fashion store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-7.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/7.jpg);"></span>
-                                                        <span class="demo-title">07 - fashion store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-8.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/8.jpg);"></span>
-                                                        <span class="demo-title">08 - fashion store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-9.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/9.jpg);"></span>
-                                                        <span class="demo-title">09 - fashion store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item">
-                                                    <a href="index-10.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/10.jpg);"></span>
-                                                        <span class="demo-title">10 - shoes store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-11.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/11.jpg);"></span>
-                                                        <span class="demo-title">11 - furniture simple store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-12.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/12.jpg);"></span>
-                                                        <span class="demo-title">12 - fashion simple store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-13.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/13.jpg);"></span>
-                                                        <span class="demo-title">13 - market</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-14.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/14.jpg);"></span>
-                                                        <span class="demo-title">14 - market fullwidth</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-15.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/15.jpg);"></span>
-                                                        <span class="demo-title">15 - lookbook 1</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-16.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/16.jpg);"></span>
-                                                        <span class="demo-title">16 - lookbook 2</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-17.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/17.jpg);"></span>
-                                                        <span class="demo-title">17 - fashion store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-18.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/18.jpg);"></span>
-                                                        <span class="demo-title">18 - fashion store (with
-                                                            sidebar)</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-19.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/19.jpg);"></span>
-                                                        <span class="demo-title">19 - games store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-20.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/20.jpg);"></span>
-                                                        <span class="demo-title">20 - book store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-21.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/21.jpg);"></span>
-                                                        <span class="demo-title">21 - sport store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-22.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/22.jpg);"></span>
-                                                        <span class="demo-title">22 - tools store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-23.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/23.jpg);"></span>
-                                                        <span class="demo-title">23 - fashion left navigation
-                                                            store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                                <div class="demo-item hidden">
-                                                    <a href="index-24.html">
-                                                        <span class="demo-bg"
-                                                            style="background-image: url(assets/book/images/menu/demos/24.jpg);"></span>
-                                                        <span class="demo-title">24 - extreme sport store</span>
-                                                    </a>
-                                                </div><!-- End .demo-item -->
-
-                                            </div><!-- End .demo-list -->
-
-                                            <div class="megamenu-action text-center">
-                                                <a href="#" class="btn btn-outline-primary-2 view-all-demos"><span>View
-                                                        All Demos</span><i class="icon-long-arrow-right"></i></a>
-                                            </div><!-- End .text-center -->
-                                        </div><!-- End .menu-col -->
-                                    </div><!-- End .megamenu -->
+                                <li class="{{ ! $selectedCategoryId && ! $searchQuery && ! $inStockOnly ? 'active' : '' }}">
+                                    <a href="{{ route('book') }}">Home</a>
                                 </li>
                                 <li>
-                                    <a href="category.html" class="sf-with-ul">Shop</a>
-
-                                    <div class="megamenu megamenu-md">
-                                        <div class="row no-gutters">
-                                            <div class="col-md-8">
-                                                <div class="menu-col">
-                                                    <div class="row">
-                                                        <div class="col-md-6">
-                                                            <div class="menu-title">Shop with sidebar</div>
-                                                            <!-- End .menu-title -->
-                                                            <ul>
-                                                                <li><a href="category-list.html">Shop List</a></li>
-                                                                <li><a href="category-2cols.html">Shop Grid 2
-                                                                        Columns</a></li>
-                                                                <li><a href="category.html">Shop Grid 3 Columns</a></li>
-                                                                <li><a href="category-4cols.html">Shop Grid 4
-                                                                        Columns</a></li>
-                                                                <li><a href="category-market.html"><span>Shop
-                                                                            Market<span
-                                                                                class="tip tip-new">New</span></span></a>
-                                                                </li>
-                                                            </ul>
-
-                                                            <div class="menu-title">Shop no sidebar</div>
-                                                            <!-- End .menu-title -->
-                                                            <ul>
-                                                                <li><a href="category-boxed.html"><span>Shop Boxed No
-                                                                            Sidebar<span
-                                                                                class="tip tip-hot">Hot</span></span></a>
-                                                                </li>
-                                                                <li><a href="category-fullwidth.html">Shop Fullwidth No
-                                                                        Sidebar</a></li>
-                                                            </ul>
-                                                        </div><!-- End .col-md-6 -->
-
-                                                        <div class="col-md-6">
-                                                            <div class="menu-title">Product Category</div>
-                                                            <!-- End .menu-title -->
-                                                            <ul>
-                                                                <li><a href="product-category-boxed.html">Product
-                                                                        Category Boxed</a></li>
-                                                                <li><a href="product-category-fullwidth.html"><span>Product
-                                                                            Category Fullwidth<span
-                                                                                class="tip tip-new">New</span></span></a>
-                                                                </li>
-                                                            </ul>
-                                                            <div class="menu-title">Shop Pages</div>
-                                                            <!-- End .menu-title -->
-                                                            <ul>
-                                                                <li><a href="cart.html">Cart</a></li>
-                                                                <li><a href="checkout.html">Checkout</a></li>
-                                                                <li><a href="wishlist.html">Wishlist</a></li>
-                                                                <li><a href="dashboard.html">My Account</a></li>
-                                                                <li><a href="#">Lookbook</a></li>
-                                                            </ul>
-                                                        </div><!-- End .col-md-6 -->
-                                                    </div><!-- End .row -->
-                                                </div><!-- End .menu-col -->
-                                            </div><!-- End .col-md-8 -->
-
-                                            <div class="col-md-4">
-                                                <div class="banner banner-overlay">
-                                                    <a href="category.html" class="banner banner-menu">
-                                                        <img src="assets/book/images/menu/banner-1.jpg" alt="Banner">
-
-                                                        <div class="banner-content banner-content-top">
-                                                            <div class="banner-title text-white">Last
-                                                                <br>Chance<br><span><strong>Sale</strong></span>
-                                                            </div>
-                                                            <!-- End .banner-title -->
-                                                        </div><!-- End .banner-content -->
-                                                    </a>
-                                                </div><!-- End .banner banner-overlay -->
-                                            </div><!-- End .col-md-4 -->
-                                        </div><!-- End .row -->
-                                    </div><!-- End .megamenu megamenu-md -->
-                                </li>
-                                <li>
-                                    <a href="product.html" class="sf-with-ul">Product</a>
-
-                                    <div class="megamenu megamenu-sm">
-                                        <div class="row no-gutters">
-                                            <div class="col-md-6">
-                                                <div class="menu-col">
-                                                    <div class="menu-title">Product Details</div>
-                                                    <!-- End .menu-title -->
-                                                    <ul>
-                                                        <li><a href="product.html">Default</a></li>
-                                                        <li><a href="product-centered.html">Centered</a></li>
-                                                        <li><a href="product-extended.html"><span>Extended Info<span
-                                                                        class="tip tip-new">New</span></span></a></li>
-                                                        <li><a href="product-gallery.html">Gallery</a></li>
-                                                        <li><a href="product-sticky.html">Sticky Info</a></li>
-                                                        <li><a href="product-sidebar.html">Boxed With Sidebar</a></li>
-                                                        <li><a href="product-fullwidth.html">Full Width</a></li>
-                                                        <li><a href="product-masonry.html">Masonry Sticky Info</a></li>
-                                                    </ul>
-                                                </div><!-- End .menu-col -->
-                                            </div><!-- End .col-md-6 -->
-
-                                            <div class="col-md-6">
-                                                <div class="banner banner-overlay">
-                                                    <a href="category.html">
-                                                        <img src="assets/book/images/menu/banner-2.jpg" alt="Banner">
-
-                                                        <div class="banner-content banner-content-bottom">
-                                                            <div class="banner-title text-white">New
-                                                                Trends<br><span><strong>spring 2019</strong></span>
-                                                            </div><!-- End .banner-title -->
-                                                        </div><!-- End .banner-content -->
-                                                    </a>
-                                                </div><!-- End .banner -->
-                                            </div><!-- End .col-md-6 -->
-                                        </div><!-- End .row -->
-                                    </div><!-- End .megamenu megamenu-sm -->
-                                </li>
-                                <li>
-                                    <a href="#" class="sf-with-ul">Pages</a>
-
+                                    <a href="{{ route('book') }}#catalog" class="sf-with-ul">Books</a>
                                     <ul>
-                                        <li>
-                                            <a href="about.html" class="sf-with-ul">About</a>
-
-                                            <ul>
-                                                <li><a href="about.html">About 01</a></li>
-                                                <li><a href="about-2.html">About 02</a></li>
-                                            </ul>
-                                        </li>
-                                        <li>
-                                            <a href="contact.html" class="sf-with-ul">Contact</a>
-
-                                            <ul>
-                                                <li><a href="contact.html">Contact 01</a></li>
-                                                <li><a href="contact-2.html">Contact 02</a></li>
-                                            </ul>
-                                        </li>
-                                        <li><a href="login.html">Login</a></li>
-                                        <li><a href="faq.html">FAQs</a></li>
-                                        <li><a href="404.html">Error 404</a></li>
-                                        <li><a href="coming-soon.html">Coming Soon</a></li>
+                                        <li><a href="{{ route('book') }}#catalog">All Books ({{ $totalBooksCount }})</a></li>
+                                        <li><a href="{{ route('book', ['sort' => 'newest']) }}#catalog">New Arrivals</a></li>
+                                        <li><a href="{{ route('book', ['in_stock' => 1]) }}#catalog">In Stock Now</a></li>
+                                        <li><a href="{{ route('book', ['sort' => 'price_asc']) }}#catalog">Best Value</a></li>
+                                        <li><a href="{{ route('book', ['sort' => 'title']) }}#catalog">Browse A–Z</a></li>
+                                    </ul>
+                                </li>
+                                <li class="{{ $selectedCategoryId ? 'active' : '' }}">
+                                    <a href="{{ route('book') }}#catalog" class="sf-with-ul">Categories</a>
+                                    <ul class="menu-category-list">
+                                        @forelse ($categories as $category)
+                                            <li>
+                                                <a class="menu-category-link"
+                                                    href="{{ route('book', ['category' => $category->cateid]) }}#catalog">
+                                                    <span>{{ $category->catetitle }}</span>
+                                                    <span class="menu-cat-count">{{ $category->products_count }}</span>
+                                                </a>
+                                            </li>
+                                        @empty
+                                            <li><a href="{{ route('book') }}#catalog">No categories yet</a></li>
+                                        @endforelse
                                     </ul>
                                 </li>
                                 <li>
-                                    <a href="blog.html" class="sf-with-ul">Blog</a>
-
-                                    <ul>
-                                        <li><a href="blog.html">Classic</a></li>
-                                        <li><a href="blog-listing.html">Listing</a></li>
-                                        <li>
-                                            <a href="#">Grid</a>
-                                            <ul>
-                                                <li><a href="blog-grid-2cols.html">Grid 2 columns</a></li>
-                                                <li><a href="blog-grid-3cols.html">Grid 3 columns</a></li>
-                                                <li><a href="blog-grid-4cols.html">Grid 4 columns</a></li>
-                                                <li><a href="blog-grid-sidebar.html">Grid sidebar</a></li>
-                                            </ul>
-                                        </li>
-                                        <li>
-                                            <a href="#">Masonry</a>
-                                            <ul>
-                                                <li><a href="blog-masonry-2cols.html">Masonry 2 columns</a></li>
-                                                <li><a href="blog-masonry-3cols.html">Masonry 3 columns</a></li>
-                                                <li><a href="blog-masonry-4cols.html">Masonry 4 columns</a></li>
-                                                <li><a href="blog-masonry-sidebar.html">Masonry sidebar</a></li>
-                                            </ul>
-                                        </li>
-                                        <li>
-                                            <a href="#">Mask</a>
-                                            <ul>
-                                                <li><a href="blog-mask-grid.html">Blog mask grid</a></li>
-                                                <li><a href="blog-mask-masonry.html">Blog mask masonry</a></li>
-                                            </ul>
-                                        </li>
-                                        <li>
-                                            <a href="#">Single Post</a>
-                                            <ul>
-                                                <li><a href="single.html">Default with sidebar</a></li>
-                                                <li><a href="single-fullwidth.html">Fullwidth no sidebar</a></li>
-                                                <li><a href="single-fullwidth-sidebar.html">Fullwidth with sidebar</a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    </ul>
+                                    <a href="#featured-slider">Featured</a>
                                 </li>
                                 <li>
-                                    <a href="elements-list.html" class="sf-with-ul">Elements</a>
-
-                                    <ul>
-                                        <li><a href="elements-products.html">Products</a></li>
-                                        <li><a href="elements-typography.html">Typography</a></li>
-                                        <li><a href="elements-titles.html">Titles</a></li>
-                                        <li><a href="elements-banners.html">Banners</a></li>
-                                        <li><a href="elements-product-category.html">Product Category</a></li>
-                                        <li><a href="elements-video-banners.html">Video Banners</a></li>
-                                        <li><a href="elements-buttons.html">Buttons</a></li>
-                                        <li><a href="elements-accordions.html">Accordions</a></li>
-                                        <li><a href="elements-tabs.html">Tabs</a></li>
-                                        <li><a href="elements-testimonials.html">Testimonials</a></li>
-                                        <li><a href="elements-blog-posts.html">Blog Posts</a></li>
-                                        <li><a href="elements-portfolio.html">Portfolio</a></li>
-                                        <li><a href="elements-cta.html">Call to Action</a></li>
-                                        <li><a href="elements-icon-boxes.html">Icon Boxes</a></li>
-                                    </ul>
+                                    <a href="#store-footer">Contact</a>
                                 </li>
-                            </ul><!-- End .menu -->
-                        </nav><!-- End .main-nav -->
+                            </ul>
+                        </nav>
 
                         @guest
                             <div class="book-auth-actions">
@@ -898,20 +1129,18 @@
                         @endauth
 
                         <div class="header-search">
-                            <a href="#" class="search-toggle" role="button"><i class="icon-search"></i></a>
-                            <form action="#" method="get">
+                            <a href="#" class="search-toggle" role="button" aria-label="Search books">
+                                <i class="icon-search"></i>
+                            </a>
+                            <form action="{{ route('book') }}#catalog" method="GET">
                                 <div class="header-search-wrapper">
-                                    <label for="q" class="sr-only">Search</label>
-                                    <input type="search" class="form-control" name="q" id="q" placeholder="Search in..."
-                                        required>
-                                </div><!-- End .header-search-wrapper -->
+                                    <label for="q" class="sr-only">Search books</label>
+                                    <input type="search" class="form-control" name="q" id="q"
+                                        value="{{ $searchQuery }}"
+                                        placeholder="Search books, authors, ISBN..." autocomplete="off">
+                                </div>
                             </form>
-                        </div><!-- End .header-search -->
-
-                        <a href="wishlist.html" class="wishlist-link">
-                            <i class="icon-heart-o"></i>
-                            <span class="wishlist-count">3</span>
-                        </a>
+                        </div>
 
                         <div class="dropdown cart-dropdown">
                             <a href="#" class="dropdown-toggle" role="button" data-toggle="dropdown"
@@ -925,45 +1154,50 @@
                                 <div class="dropdown-cart-products" id="book-cart-products">
                                     @forelse ($cartItems as $item)
                                         <div class="product">
-                                        <div class="product-cart-details">
-                                            <h4 class="product-title">
-                                                <a href="{{ $item['url'] }}">{{ $item['name'] }}</a>
-                                            </h4>
-
-                                            <span class="cart-product-info">
-                                                <span class="cart-product-qty">{{ $item['quantity'] }}</span>
-                                                x ${{ number_format($item['price'], 2) }}
-                                            </span>
-                                        </div><!-- End .product-cart-details -->
-
-                                        <figure class="product-image-container">
-                                            <a href="{{ $item['url'] }}" class="product-image">
-                                                <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}">
-                                            </a>
-                                        </figure>
-                                        </div><!-- End .product -->
+                                            <div class="product-cart-details">
+                                                <h4 class="product-title">
+                                                    <a href="{{ $item['url'] }}">{{ $item['name'] }}</a>
+                                                </h4>
+                                                <span class="cart-product-info">
+                                                    <span class="cart-product-qty">{{ $item['quantity'] }}</span>
+                                                    x ${{ number_format($item['price'], 2) }}
+                                                </span>
+                                            </div>
+                                            <figure class="product-image-container">
+                                                <a href="{{ $item['url'] }}" class="product-image">
+                                                    <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}">
+                                                </a>
+                                            </figure>
+                                            <button type="button" class="book-cart-remove"
+                                                data-remove-url="{{ $item['removeUrl'] }}"
+                                                aria-label="Remove {{ $item['name'] }}">×</button>
+                                        </div>
                                     @empty
                                         <p class="book-cart-empty">Your cart is empty.</p>
                                     @endforelse
-                                </div><!-- End .dropdown-cart-products -->
+                                </div>
 
                                 <div class="dropdown-cart-total">
                                     <span>Total</span>
-
                                     <span class="cart-total-price" id="book-cart-total">${{ number_format($cartTotal, 2) }}</span>
-                                </div><!-- End .dropdown-cart-total -->
+                                </div>
 
-                                <div class="dropdown-cart-action">
-                                    <a href="cart.html" class="btn btn-primary">View Cart</a>
-                                    <a href="checkout.html" class="btn btn-outline-primary-2"><span>Checkout</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .dropdown-cart-total -->
-                            </div><!-- End .dropdown-menu -->
-                        </div><!-- End .cart-dropdown -->
-                    </div><!-- End .header-right -->
-                </div><!-- End .container -->
-            </div><!-- End .header-middle -->
-        </header><!-- End .header -->
+                                <div class="dropdown-cart-action d-flex" style="gap:.8rem;">
+                                    <button type="button" class="book-cart-clear flex-fill" id="book-cart-clear-btn"
+                                        data-clear-url="{{ route('book.cart.clear') }}">
+                                        Clear Cart
+                                    </button>
+                                    <a href="mailto:prumrathana701@gmail.com?subject=MBOOK%20Order%20Inquiry"
+                                        class="btn book-btn-navy flex-fill" style="border-radius:999px;">
+                                        Order Inquiry
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
 
         <main class="main">
             @if (session('status') === 'email-verified')
@@ -976,10 +1210,13 @@
                     </div>
                 </div>
             @endif
-            <div class="intro-slider-container mb-4">
+
+            <div class="intro-slider-container mb-2" id="featured-slider">
                 <div class="intro-slider owl-carousel owl-simple owl-nav-inside" data-toggle="owl" data-owl-options='{
-                        "nav": false, 
+                        "nav": false,
                         "dots": true,
+                        "autoplay": true,
+                        "autoplayTimeout": 6000,
                         "responsive": {
                             "992": {
                                 "nav": true,
@@ -993,12 +1230,11 @@
                                 alt="" aria-hidden="true">
                             <div class="container intro-content">
                                 @if ($slide->subtitle)
-                                    <h3 class="intro-subtitle text-primary">{{ $slide->subtitle }}</h3>
+                                    <h3 class="intro-subtitle">{{ $slide->subtitle }}</h3>
                                 @endif
                                 <h1 class="intro-title">{{ $slide->title }}</h1>
-
                                 @if ($slide->button_label)
-                                    <a href="{{ $slide->button_url ?: route('book') }}"
+                                    <a href="{{ $slide->button_url ?: '#catalog' }}"
                                         class="btn btn-outline-primary-2">
                                         <span>{{ $slide->button_label }}</span>
                                         <i class="icon-long-arrow-right"></i>
@@ -1012,656 +1248,229 @@
                                 src="{{ asset('assets/book/images/demos/demo-11/slider/slide-1.jpg') }}"
                                 alt="" aria-hidden="true">
                             <div class="container intro-content">
-                                <h3 class="intro-subtitle text-primary">BOOKS FOR EVERY READER</h3>
-                                <h1 class="intro-title">Find Your Next Great Read</h1>
-                                <a href="{{ route('book') }}" class="btn btn-outline-primary-2">
-                                    <span>SHOP BOOKS</span>
+                                <h3 class="intro-subtitle">CURATED FOR EVERY READER</h3>
+                                <h1 class="intro-title">Discover Your Next Favorite Book</h1>
+                                <a href="#catalog" class="btn btn-outline-primary-2">
+                                    <span>BROWSE BOOKS</span>
                                     <i class="icon-long-arrow-right"></i>
                                 </a>
                             </div>
                         </div>
                     @endforelse
-                </div><!-- End .intro-slider owl-carousel owl-simple -->
+                </div>
+                <span class="slider-loader"></span>
+            </div>
 
-                <span class="slider-loader"></span><!-- End .slider-loader -->
-            </div><!-- End .intro-slider-container -->
-
-            <div class="container">
-                <div class="toolbox toolbox-filter">
+            <div class="container bookstore-catalog">
+                <!-- Restored Original Isotope Filter Bar + Slide Drawer -->
+                <div class="toolbox toolbox-filter" id="catalog">
                     <div class="toolbox-left">
                         <a href="#" class="filter-toggler">Filters</a>
 
-                    </div><!-- End .toolbox-left -->
+                        <form action="{{ route('book') }}#catalog" method="GET" class="editorial-search-form" role="search">
+                            @if ($selectedCategoryId)
+                                <input type="hidden" name="category" value="{{ $selectedCategoryId }}">
+                            @endif
+                            @if ($inStockOnly)
+                                <input type="hidden" name="in_stock" value="1">
+                            @endif
+                            <label for="catalogSearch" class="sr-only">Search books</label>
+                            <input type="search" id="catalogSearch" name="q" value="{{ $searchQuery }}"
+                                class="editorial-search-input" placeholder="Search title, author, ISBN..." autocomplete="off">
+                            <button type="submit" class="editorial-search-btn" aria-label="Search books">
+                                <i class="icon-search"></i>
+                            </button>
+                        </form>
+                    </div>
+
                     <div class="toolbox-right">
                         <ul class="nav-filter product-filter">
-                            <li class="active"><a href="#" data-filter="*">All</a></li>
+                            <li class="{{ ! $selectedCategoryId ? 'active' : '' }}">
+                                <a href="#" data-filter="*">All <span class="tab-count">{{ $totalBooksCount }}</span></a>
+                            </li>
                             @foreach ($categories as $category)
-                                <li>
+                                <li class="{{ $selectedCategoryId === (int) $category->cateid ? 'active' : '' }}">
                                     <a href="#" data-filter=".category-{{ $category->cateid }}">
-                                        {{ $category->catetitle }}
+                                        {{ $category->catetitle }} <span class="tab-count">{{ $category->products_count }}</span>
                                     </a>
                                 </li>
                             @endforeach
                         </ul>
-                    </div><!-- End .toolbox-right -->
-                </div><!-- End .filter-toolbox -->
+                    </div>
+                </div>
 
+                @if ($searchQuery !== '' || $selectedCategoryId || $inStockOnly)
+                    <div class="editorial-filter-note">
+                        <span>
+                            Showing {{ $products->count() }} {{ Str::plural('book', $products->count()) }}
+                            @if ($searchQuery !== '') for “{{ $searchQuery }}” @endif
+                            @if ($selectedCategoryId) in {{ $categories->firstWhere('cateid', $selectedCategoryId)?->catetitle }} @endif
+                            @if ($inStockOnly) · in stock @endif
+                        </span>
+                        <a href="{{ route('book') }}#catalog">Reset</a>
+                    </div>
+                @endif
+
+                <!-- Slide-down Filter Drawer (toggled via demo-11.js) -->
                 <div class="widget-filter-area" id="product-filter-area">
                     <a href="#" class="widget-filter-clear">Clean All</a>
 
                     <div class="filter-area-wrapper">
                         <div class="row">
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="widget">
-                                    <h3 class="widget-title">
-                                        Category:
-                                    </h3><!-- End .widget-title -->
-
+                            <div class="col-sm-6 col-lg-4 mb-3 mb-lg-0">
+                                <div class="widget mb-0">
+                                    <h3 class="widget-title">Categories</h3>
                                     <div class="filter-items filter-items-count">
-                                        <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="checkbox" class="custom-control-input" id="cat-1">
-                                                <label class="custom-control-label" for="cat-1">All</label>
-                                            </div><!-- End .custom-checkbox -->
-                                            <span class="item-count">{{ $products->count() }}</span>
-                                        </div><!-- End .filter-item -->
-
                                         @foreach ($categories as $category)
                                             <div class="filter-item">
                                                 <div class="custom-control custom-checkbox">
-                                                    <input type="checkbox" class="custom-control-input"
-                                                        id="cat-{{ $category->cateid }}">
-                                                    <label class="custom-control-label"
-                                                        for="cat-{{ $category->cateid }}">
+                                                    <input type="checkbox" class="custom-control-input js-cat-filter"
+                                                        id="drawer-cat-{{ $category->cateid }}"
+                                                        value=".category-{{ $category->cateid }}">
+                                                    <label class="custom-control-label" for="drawer-cat-{{ $category->cateid }}">
                                                         {{ $category->catetitle }}
                                                     </label>
-                                                </div><!-- End .custom-checkbox -->
+                                                </div>
                                                 <span class="item-count">{{ $category->products_count }}</span>
-                                            </div><!-- End .filter-item -->
+                                            </div>
                                         @endforeach
-                                    </div><!-- End .filter-items -->
-                                </div><!-- End .widget -->
-                            </div><!-- End .col-sm-6 col-lg-3 -->
+                                    </div>
+                                </div>
+                            </div>
 
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="widget">
-                                    <h3 class="widget-title">
-                                        Sort by:
-                                    </h3><!-- End .widget-title -->
-
+                            <div class="col-sm-6 col-lg-4 mb-3 mb-lg-0">
+                                <div class="widget mb-0">
+                                    <h3 class="widget-title">Sort by</h3>
                                     <div class="filter-items">
                                         <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="radio" class="custom-control-input" checked id="sort-1"
-                                                    name="sortby">
-                                                <label class="custom-control-label" for="sort-1">Default</label>
-                                            </div><!-- End .custom-checkbox -->
-                                        </div><!-- End .filter-item -->
-
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input js-sort-radio" checked
+                                                    id="sort-newest" name="sortby" value="newest">
+                                                <label class="custom-control-label" for="sort-newest">Newest arrivals</label>
+                                            </div>
+                                        </div>
                                         <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="radio" class="custom-control-input" id="sort-2"
-                                                    name="sortby">
-                                                <label class="custom-control-label" for="sort-2">Popularity</label>
-                                            </div><!-- End .custom-checkbox -->
-                                        </div><!-- End .filter-item -->
-
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input js-sort-radio"
+                                                    id="sort-price-asc" name="sortby" value="price_asc">
+                                                <label class="custom-control-label" for="sort-price-asc">Price: Low to High</label>
+                                            </div>
+                                        </div>
                                         <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="radio" class="custom-control-input" id="sort-3"
-                                                    name="sortby">
-                                                <label class="custom-control-label" for="sort-3">Average Rating</label>
-                                            </div><!-- End .custom-checkbox -->
-                                        </div><!-- End .filter-item -->
-
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input js-sort-radio"
+                                                    id="sort-price-desc" name="sortby" value="price_desc">
+                                                <label class="custom-control-label" for="sort-price-desc">Price: High to Low</label>
+                                            </div>
+                                        </div>
                                         <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="radio" class="custom-control-input" id="sort-4"
-                                                    name="sortby">
-                                                <label class="custom-control-label" for="sort-4">Newness</label>
-                                            </div><!-- End .custom-checkbox -->
-                                        </div><!-- End .filter-item -->
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input js-sort-radio"
+                                                    id="sort-title" name="sortby" value="title">
+                                                <label class="custom-control-label" for="sort-title">Title: A–Z</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                                        <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="radio" class="custom-control-input" id="sort-5"
-                                                    name="sortby">
-                                                <label class="custom-control-label" for="sort-5">Price: Low to
-                                                    High</label>
-                                            </div><!-- End .custom-checkbox -->
-                                        </div><!-- End .filter-item -->
-
-                                        <div class="filter-item">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="radio" class="custom-control-input" id="sort-6"
-                                                    name="sortby">
-                                                <label class="custom-control-label" for="sort-6">Price: High to
-                                                    Low</label>
-                                            </div><!-- End .custom-checkbox -->
-                                        </div><!-- End .filter-item -->
-                                    </div><!-- End .filter-items -->
-                                </div><!-- End .widget -->
-                            </div><!-- End .col-sm-6 col-lg-3 -->
-
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="widget">
-                                    <h3 class="widget-title">
-                                        Colour:
-                                    </h3><!-- End .widget-title -->
-
-                                    <div class="filter-colors filter-colors-vertical">
-                                        <a href="#" style="background: #b87145;"><span>Brown</span></a>
-                                        <a href="#" style="background: #f0c04a;"><span>Yellow</span></a>
-                                        <a href="#" style="background: #333333;"><span>Black</span></a>
-                                        <a href="#" class="selected" style="background: #cc3333;"><span>Red</span></a>
-                                        <a href="#" style="background: #ebebeb;"><span>White</span></a>
-                                    </div><!-- End .filter-colors -->
-                                </div><!-- End .widget -->
-                            </div><!-- End .col-sm-6 col-lg-3 -->
-
-                            <div class="col-sm-6 col-lg-3">
-                                <div class="widget">
-                                    <h3 class="widget-title">
-                                        Price:
-                                    </h3><!-- End .widget-title -->
-
+                            <div class="col-sm-12 col-lg-4">
+                                <div class="widget mb-0">
+                                    <h3 class="widget-title">Availability &amp; Price</h3>
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" class="custom-control-input" id="filter-in-stock"
+                                            @checked($inStockOnly)>
+                                        <label class="custom-control-label" for="filter-in-stock">In stock only</label>
+                                    </div>
                                     <div class="filter-price">
-                                        <div class="filter-price-text">
+                                        <div class="filter-price-text mb-2">
                                             Price Range:
                                             <span id="filter-price-range"></span>
-                                        </div><!-- End .filter-price-text -->
+                                        </div>
+                                        <div id="price-slider"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                                        <div id="price-slider"></div><!-- End #price-slider -->
-                                    </div><!-- End .filter-price -->
-                                </div><!-- End .widget -->
-                            </div><!-- End .col-sm-6 col-lg-3 -->
-                        </div><!-- End .row -->
-                    </div><!-- End .filter-area-wrapper -->
-                </div><!-- End #product-filter-area.widget-filter-area -->
+                @if ($products->isEmpty())
+                    <div class="book-empty-state">
+                        <h3>No books matched your search</h3>
+                        <p>Try a different keyword or browse our full shelf of available titles.</p>
+                        <a href="{{ route('book') }}#catalog" class="btn book-btn-navy" style="border-radius:999px;padding:1rem 2.4rem;">
+                            View All Books
+                        </a>
+                    </div>
+                @else
+                    <div class="products-container row" data-layout="fitRows">
+                        @foreach ($products as $product)
+                            <div class="product-item category-{{ $product->cateid }} col-6 col-md-4 col-lg-3"
+                                data-price="{{ (float) $product->price }}"
+                                data-title="{{ strtolower($product->proname) }}"
+                                data-id="{{ $product->proid }}"
+                                data-stock="{{ $product->qty }}">
+                                <article class="editorial-book-card">
+                                    <div class="book-stage">
+                                        @if ($product->qty <= 0)
+                                            <span class="book-corner-flag out-stock">Sold out</span>
+                                        @elseif ($product->qty <= 5)
+                                            <span class="book-corner-flag low-stock">Only {{ $product->qty }} left</span>
+                                        @endif
 
-                <div class="products-container" data-layout="fitRows">
-                    @foreach ($products as $product)
-                        <div class="product-item category-{{ $product->cateid }} col-6 col-md-4 col-lg-3">
-                            <div class="product product-4">
-                                <figure class="product-media">
-                                    @if ($product->qty <= 0)
-                                        <span class="product-label">Out of stock</span>
-                                    @endif
-                                    <a href="{{ route('book.product.show', $product) }}">
-                                        <img src="{{ $product->img1 ? asset($product->img1) : asset('assets/book/images/demos/demo-11/products/product-1.jpg') }}"
-                                            alt="{{ $product->proname }}" class="product-image">
-                                    </a>
-                                </figure><!-- End .product-media -->
+                                        <a href="{{ route('book.product.show', $product) }}" class="book-cover-link"
+                                            aria-label="View {{ $product->proname }}">
+                                            <img src="{{ $product->img1 ? asset($product->img1) : asset('assets/book/images/demos/demo-11/products/product-1.jpg') }}"
+                                                alt="{{ $product->proname }}" class="book-cover-img">
+                                        </a>
 
-                                <div class="product-body">
-                                    @if ($product->category)
-                                        <div class="product-cat">{{ $product->category->catetitle }}</div>
-                                    @endif
-                                    <h3 class="product-title">
-                                        <a href="{{ route('book.product.show', $product) }}">{{ $product->proname }}</a>
-                                    </h3>
-                                    <div class="product-price">${{ number_format((float) $product->price, 2) }}</div>
-                                    <div class="product-action">
-                                        <button type="button" class="book-add-to-cart"
-                                            data-url="{{ route('book.cart.add', $product) }}"
-                                            @disabled($product->qty <= 0)>
-                                            {{ $product->qty > 0 ? 'Add to Cart' : 'Out of Stock' }}
-                                        </button>
+                                        <div class="book-quick-bar">
+                                            <button type="button" class="book-add-to-cart"
+                                                data-url="{{ route('book.cart.add', $product) }}"
+                                                @disabled($product->qty <= 0)>
+                                                {{ $product->qty > 0 ? 'Add to Cart' : 'Out of Stock' }}
+                                            </button>
+                                            <a href="{{ route('book.product.show', $product) }}" class="book-quick-view">Details</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="editorial-book-meta">
+                                        @if ($product->category)
+                                            <span class="editorial-book-cat">{{ $product->category->catetitle }}</span>
+                                        @endif
+                                        <h3 class="editorial-book-title">
+                                            <a href="{{ route('book.product.show', $product) }}">{{ $product->proname }}</a>
+                                        </h3>
+                                        @if ($product->author)
+                                            <p class="editorial-book-author">by {{ $product->author }}</p>
+                                        @endif
+                                        <div class="editorial-book-bottom">
+                                            <span class="editorial-book-price">${{ number_format((float) $product->price, 2) }}</span>
+                                            @if ($product->qty <= 0)
+                                                <span class="editorial-stock-text is-out">Out of stock</span>
+                                            @elseif ($product->qty <= 5)
+                                                <span class="editorial-stock-text is-low">Low stock</span>
+                                            @else
+                                                <span class="editorial-stock-text">In stock</span>
+                                            @endif
+                                        </div>
                                         <span class="book-cart-feedback" aria-live="polite"></span>
-                                    </div><!-- End .product-action -->
-                                </div><!-- End .product-body -->
-                            </div><!-- End .product -->
-                        </div><!-- End .product-item -->
-                    @endforeach
+                                    </div>
+                                </article>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </main>
 
-                    @if ($products->isEmpty())
-                    <div class="product-item furniture col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-1.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Flow Slim Armchair</a></h3>
-                                <!-- End .product-title -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item lighting col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <span class="product-label">Out of stock</span>
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-2.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Swirl Suspension lamp</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    <div class="out-price">$446.00</div><!-- End .out-price -->
-                                </div><!-- End .product-price -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item furniture col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-3.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Block Side Table/Trolley</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $229.00
-                                </div><!-- End .product-price -->
-                                <div class="product-nav product-nav-dots">
-                                    <a href="#" class="active" style="background: #333333;"><span class="sr-only">Color
-                                            name</span></a>
-                                    <a href="#" style="background: #e2e2e2;"><span class="sr-only">Color name</span></a>
-                                </div><!-- End .product-nav -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item accessories lighting sale col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <span class="product-label">Sale</span>
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-4.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Madra Log Holder</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    <span class="new-price">$103.00</span>
-                                    <span class="old-price">Was $130.00</span>
-                                </div><!-- End .product-price -->
-                                <div class="product-nav product-nav-dots">
-                                    <a href="#" class="active" style="background: #333333;"><span class="sr-only">Color
-                                            name</span></a>
-                                    <a href="#" style="background: #a48264;"><span class="sr-only">Color name</span></a>
-                                </div><!-- End .product-nav -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item furniture sale col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <span class="product-label">Sale</span>
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-5.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Foldable Tray Table</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    <span class="new-price">$320.00</span>
-                                    <span class="old-price">Was $480.00</span>
-                                </div><!-- End .product-price -->
-                                <div class="product-nav product-nav-dots">
-                                    <a href="#" class="active" style="background: #333333;"><span class="sr-only">Color
-                                            name</span></a>
-                                    <a href="#" style="background: #cba374;"><span class="sr-only">Color name</span></a>
-                                </div><!-- End .product-nav -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item furniture accessories col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-6.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Original Stonewashed Beanbag</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $209.00
-                                </div><!-- End .product-price -->
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item accessories lighting col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-7.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Wingback Chair</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $2450.00
-                                </div><!-- End .product-price -->
-                                <div class="product-nav product-nav-dots">
-                                    <a href="#" class="active" style="background: #cc9999;"><span class="sr-only">Color
-                                            name</span></a>
-                                    <a href="#" style="background: #999999;"><span class="sr-only">Color name</span></a>
-                                </div><!-- End .product-nav -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item furniture sale col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-8.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Cushion Set 3 Pieces</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $99.00
-                                </div><!-- End .product-price -->
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item furniture accessories col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-9.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Garden Armchair</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $94.00
-                                </div><!-- End .product-price -->
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item accessories col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-10.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Roots Sofa Bed</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $337.00
-                                </div><!-- End .product-price -->
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item lighting sale col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-11.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Butler Stool Ladder</a></h3>
-                                <!-- End .product-title -->
-                                <div class="product-price">
-                                    $251.00
-                                </div><!-- End .product-price -->
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-
-                    <div class="product-item lighting sale col-6 col-md-4 col-lg-3">
-                        <div class="product product-4">
-                            <figure class="product-media">
-                                <span class="product-label">Sale</span>
-                                <a href="product.html">
-                                    <img src="assets/book/images/demos/demo-11/products/product-12.jpg"
-                                        alt="Product image" class="product-image">
-                                </a>
-
-                                <div class="product-action-vertical">
-                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>add to
-                                            wishlist</span></a>
-                                </div><!-- End .product-action -->
-
-                                <div class="product-action">
-                                    <a href="popup/quickView.html" class="btn-product btn-quickview"
-                                        title="Quick view"><span>quick view</span></a>
-                                </div><!-- End .product-action -->
-                            </figure><!-- End .product-media -->
-
-                            <div class="product-body">
-                                <h3 class="product-title"><a href="product.html">Carronade Large Suspension Lamp</a>
-                                </h3><!-- End .product-title -->
-                                <div class="product-price">
-                                    <span class="new-price">$892.00</span>
-                                    <span class="old-price">Was $939.00</span>
-                                </div><!-- End .product-price -->
-                                <div class="product-nav product-nav-dots">
-                                    <a href="#" class="active" style="background: #dddad5;"><span class="sr-only">Color
-                                            name</span></a>
-                                    <a href="#" style="background: #825a45;"><span class="sr-only">Color name</span></a>
-                                </div><!-- End .product-nav -->
-
-                                <div class="product-action">
-                                    <a href="#" class="btn-product btn-cart"><span>add to cart</span><i
-                                            class="icon-long-arrow-right"></i></a>
-                                </div><!-- End .product-action -->
-                            </div><!-- End .product-body -->
-                        </div><!-- End .product -->
-                    </div><!-- End .product-item -->
-                    @endif
-                </div><!-- End .products-container -->
-            </div><!-- End .container -->
-
-            <div class="more-container text-center mt-0 mb-7">
-                <a href="category.html" class="btn btn-outline-dark-3 btn-more"><span>more products</span><i
-                        class="la la-refresh"></i></a>
-            </div><!-- End .more-container -->
-        </main><!-- End .main -->
-
-        <footer class="footer footer-2 book-footer">
+        <footer class="footer footer-2 book-footer" id="store-footer">
             <div class="footer-newsletter">
                 <div class="container">
                     <i class="la la-envelope newsletter-icon" aria-hidden="true"></i>
                     <h3 class="title">Subscribe for Our Newsletter</h3>
-                    <p class="title-desc">Learn about new offers and get more deals by joining our newsletter</p>
+                    <p class="title-desc">Learn about new book releases, special offers, and curated reading lists.</p>
                     <form action="#" method="get" class="newsletter-form">
                         <label for="footer-email" class="sr-only">Email address</label>
                         <input type="email" class="form-control" id="footer-email" name="email"
@@ -1681,7 +1490,7 @@
                                     <img src="{{ asset('assets/book/images/mbook-logo.png') }}" alt="MBOOK"
                                         style="height:7.4rem;width:auto;object-fit:contain;">
                                 </a>
-                                <p>Welcome to Bookstore — your trusted online bookshop offering quality reads,
+                                <p>Welcome to MBOOK — your trusted online bookshop offering quality reads,
                                     curated collections, and easy ordering. Have a question about a book or an order?
                                     Email us at <a href="mailto:prumrathana701@gmail.com">prumrathana701@gmail.com</a>.</p>
                                 <div class="widget-about-info">
@@ -1701,40 +1510,43 @@
 
                         <div class="col-lg-2 col-md-4 col-6 footer-links-column">
                             <div class="widget">
-                                <h4 class="widget-title">Information</h4>
+                                <h4 class="widget-title">Explore</h4>
                                 <ul class="widget-list">
-                                    <li><a href="#">About Bookstore</a></li>
-                                    <li><a href="#">How to Order</a></li>
-                                    <li><a href="#">FAQ</a></li>
+                                    <li><a href="{{ route('book') }}">Home</a></li>
+                                    <li><a href="{{ route('book') }}#catalog">All Books</a></li>
+                                    <li><a href="{{ route('book', ['sort' => 'newest']) }}#catalog">New Arrivals</a></li>
+                                    <li><a href="{{ route('book', ['in_stock' => 1]) }}#catalog">In Stock</a></li>
                                     <li><a href="mailto:prumrathana701@gmail.com">Contact us</a></li>
-                                    <li><a href="{{ route('login') }}">Log in</a></li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6 footer-links-column">
                             <div class="widget">
-                                <h4 class="widget-title">Customer Service</h4>
+                                <h4 class="widget-title">Customer Care</h4>
                                 <ul class="widget-list">
-                                    <li><a href="#">Payment Methods</a></li>
-                                    <li><a href="#">Money-back guarantee!</a></li>
-                                    <li><a href="#">Returns</a></li>
-                                    <li><a href="#">Shipping</a></li>
-                                    <li><a href="#">Terms and conditions</a></li>
-                                    <li><a href="#">Privacy Policy</a></li>
+                                    <li><a href="#store-footer">How to Order</a></li>
+                                    <li><a href="#store-footer">Payment Methods</a></li>
+                                    <li><a href="#store-footer">Returns &amp; Support</a></li>
+                                    <li><a href="#store-footer">Terms &amp; Conditions</a></li>
+                                    <li><a href="#store-footer">Privacy Policy</a></li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6 footer-links-column">
                             <div class="widget">
-                                <h4 class="widget-title">My Account</h4>
+                                <h4 class="widget-title">Account</h4>
                                 <ul class="widget-list">
-                                    <li><a href="{{ route('login') }}">Sign In</a></li>
-                                    <li><a href="{{ route('register') }}">Sign Up</a></li>
-                                    <li><a href="#">View Cart</a></li>
-                                    <li><a href="#">My Wishlist</a></li>
-                                    <li><a href="mailto:prumrathana701@gmail.com">Help</a></li>
+                                    @guest
+                                        <li><a href="{{ route('login') }}">Sign In</a></li>
+                                        <li><a href="{{ route('register') }}">Sign Up</a></li>
+                                    @else
+                                        @if (auth()->user()->isAdmin())
+                                            <li><a href="{{ route('dashboard') }}">Admin Dashboard</a></li>
+                                        @endif
+                                    @endguest
+                                    <li><a href="mailto:prumrathana701@gmail.com">Help Desk</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -1744,207 +1556,77 @@
 
             <div class="footer-bottom">
                 <div class="container">
-                    <p class="footer-copyright" style="margin-right: 1.6rem;">Copyright © {{ date('Y') }} Bookstore. All Rights Reserved. Developed by <strong>Prum Rathna</strong>.</p>
+                    <p class="footer-copyright" style="margin-right: 1.6rem;">Copyright © {{ date('Y') }} MBOOK. All Rights Reserved. Developed by <strong>Prum Rathna</strong>.</p>
                     <ul class="footer-menu">
-                        <li><a href="#">Terms Of Use</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#store-footer">Terms Of Use</a></li>
+                        <li><a href="#store-footer">Privacy Policy</a></li>
                     </ul>
 
                     <div class="social-icons social-icons-color">
                         <span class="social-media-label">Social Media</span>
-                        <a href="#" class="social-icon social-facebook" title="Facebook" target="_blank"><i
-                                class="icon-facebook-f"></i></a>
-                        <a href="#" class="social-icon social-twitter" title="Twitter" target="_blank"><i
-                                class="icon-twitter"></i></a>
-                        <a href="#" class="social-icon social-instagram" title="Instagram" target="_blank"><i
-                                class="icon-instagram"></i></a>
-                        <a href="#" class="social-icon social-youtube" title="Youtube" target="_blank"><i
-                                class="icon-youtube"></i></a>
-                        <a href="#" class="social-icon social-pinterest" title="Pinterest" target="_blank"><i
-                                class="icon-pinterest"></i></a>
+                        <a href="#" class="social-icon social-facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="icon-facebook-f"></i></a>
+                        <a href="#" class="social-icon social-twitter" title="Twitter" target="_blank" rel="noopener noreferrer"><i class="icon-twitter"></i></a>
+                        <a href="#" class="social-icon social-instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="icon-instagram"></i></a>
+                        <a href="#" class="social-icon social-youtube" title="Youtube" target="_blank" rel="noopener noreferrer"><i class="icon-youtube"></i></a>
                     </div>
                 </div>
             </div>
         </footer>
-    </div><!-- End .page-wrapper -->
+    </div>
+
     <button id="scroll-top" title="Back to Top"><i class="icon-arrow-up"></i></button>
 
     <!-- Mobile Menu -->
-    <div class="mobile-menu-overlay"></div><!-- End .mobil-menu-overlay -->
-
+    <div class="mobile-menu-overlay"></div>
     <div class="mobile-menu-container">
         <div class="mobile-menu-wrapper">
             <span class="mobile-menu-close"><i class="icon-close"></i></span>
 
-            <form action="#" method="get" class="mobile-search">
-                <label for="mobile-search" class="sr-only">Search</label>
-                <input type="search" class="form-control" name="mobile-search" id="mobile-search"
-                    placeholder="Search in..." required>
-                <button class="btn btn-primary" type="submit"><i class="icon-search"></i></button>
+            <form action="{{ route('book') }}#catalog" method="GET" class="mobile-search">
+                <label for="mobile-search" class="sr-only">Search books</label>
+                <input type="search" class="form-control" name="q" id="mobile-search"
+                    value="{{ $searchQuery }}" placeholder="Search books, authors, ISBN...">
+                <button class="btn book-btn-navy" type="submit" aria-label="Search"><i class="icon-search"></i></button>
             </form>
 
-            <nav class="mobile-nav">
+            <nav class="mobile-nav" aria-label="Mobile navigation">
                 <ul class="mobile-menu">
-                    <li class="active">
-                        <a href="index.html">Home</a>
-
+                    <li class="active"><a href="{{ route('book') }}">Home</a></li>
+                    <li>
+                        <a href="{{ route('book') }}#catalog">Books</a>
                         <ul>
-                            <li><a href="index-1.html">01 - furniture store</a></li>
-                            <li><a href="index-2.html">02 - furniture store</a></li>
-                            <li><a href="index-3.html">03 - electronic store</a></li>
-                            <li><a href="index-4.html">04 - electronic store</a></li>
-                            <li><a href="index-5.html">05 - fashion store</a></li>
-                            <li><a href="index-6.html">06 - fashion store</a></li>
-                            <li><a href="index-7.html">07 - fashion store</a></li>
-                            <li><a href="index-8.html">08 - fashion store</a></li>
-                            <li><a href="index-9.html">09 - fashion store</a></li>
-                            <li><a href="index-10.html">10 - shoes store</a></li>
-                            <li><a href="index-11.html">11 - furniture simple store</a></li>
-                            <li><a href="index-12.html">12 - fashion simple store</a></li>
-                            <li><a href="index-13.html">13 - market</a></li>
-                            <li><a href="index-14.html">14 - market fullwidth</a></li>
-                            <li><a href="index-15.html">15 - lookbook 1</a></li>
-                            <li><a href="index-16.html">16 - lookbook 2</a></li>
-                            <li><a href="index-17.html">17 - fashion store</a></li>
-                            <li><a href="index-18.html">18 - fashion store (with sidebar)</a></li>
-                            <li><a href="index-19.html">19 - games store</a></li>
-                            <li><a href="index-20.html">20 - book store</a></li>
-                            <li><a href="index-21.html">21 - sport store</a></li>
-                            <li><a href="index-22.html">22 - tools store</a></li>
-                            <li><a href="index-23.html">23 - fashion left navigation store</a></li>
-                            <li><a href="index-24.html">24 - extreme sport store</a></li>
+                            <li><a href="{{ route('book') }}#catalog">All Books ({{ $totalBooksCount }})</a></li>
+                            <li><a href="{{ route('book', ['sort' => 'newest']) }}#catalog">New Arrivals</a></li>
+                            <li><a href="{{ route('book', ['in_stock' => 1]) }}#catalog">In Stock Now</a></li>
+                            <li><a href="{{ route('book', ['sort' => 'price_asc']) }}#catalog">Best Value</a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="category.html">Shop</a>
+                        <a href="{{ route('book') }}#catalog">Categories</a>
                         <ul>
-                            <li><a href="category-list.html">Shop List</a></li>
-                            <li><a href="category-2cols.html">Shop Grid 2 Columns</a></li>
-                            <li><a href="category.html">Shop Grid 3 Columns</a></li>
-                            <li><a href="category-4cols.html">Shop Grid 4 Columns</a></li>
-                            <li><a href="category-boxed.html"><span>Shop Boxed No Sidebar<span
-                                            class="tip tip-hot">Hot</span></span></a></li>
-                            <li><a href="category-fullwidth.html">Shop Fullwidth No Sidebar</a></li>
-                            <li><a href="product-category-boxed.html">Product Category Boxed</a></li>
-                            <li><a href="product-category-fullwidth.html"><span>Product Category Fullwidth<span
-                                            class="tip tip-new">New</span></span></a></li>
-                            <li><a href="cart.html">Cart</a></li>
-                            <li><a href="checkout.html">Checkout</a></li>
-                            <li><a href="wishlist.html">Wishlist</a></li>
-                            <li><a href="#">Lookbook</a></li>
+                            @foreach ($categories as $category)
+                                <li>
+                                    <a href="{{ route('book', ['category' => $category->cateid]) }}#catalog">
+                                        {{ $category->catetitle }} ({{ $category->products_count }})
+                                    </a>
+                                </li>
+                            @endforeach
                         </ul>
                     </li>
-                    <li>
-                        <a href="product.html" class="sf-with-ul">Product</a>
-                        <ul>
-                            <li><a href="product.html">Default</a></li>
-                            <li><a href="product-centered.html">Centered</a></li>
-                            <li><a href="product-extended.html"><span>Extended Info<span
-                                            class="tip tip-new">New</span></span></a></li>
-                            <li><a href="product-gallery.html">Gallery</a></li>
-                            <li><a href="product-sticky.html">Sticky Info</a></li>
-                            <li><a href="product-sidebar.html">Boxed With Sidebar</a></li>
-                            <li><a href="product-fullwidth.html">Full Width</a></li>
-                            <li><a href="product-masonry.html">Masonry Sticky Info</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="#">Pages</a>
-                        <ul>
-                            <li>
-                                <a href="about.html">About</a>
-
-                                <ul>
-                                    <li><a href="about.html">About 01</a></li>
-                                    <li><a href="about-2.html">About 02</a></li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="contact.html">Contact</a>
-
-                                <ul>
-                                    <li><a href="contact.html">Contact 01</a></li>
-                                    <li><a href="contact-2.html">Contact 02</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="{{ route('login') }}">Sign in</a></li>
-                            <li><a href="{{ route('register') }}">Sign up</a></li>
-                            <li><a href="faq.html">FAQs</a></li>
-                            <li><a href="404.html">Error 404</a></li>
-                            <li><a href="coming-soon.html">Coming Soon</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="blog.html">Blog</a>
-
-                        <ul>
-                            <li><a href="blog.html">Classic</a></li>
-                            <li><a href="blog-listing.html">Listing</a></li>
-                            <li>
-                                <a href="#">Grid</a>
-                                <ul>
-                                    <li><a href="blog-grid-2cols.html">Grid 2 columns</a></li>
-                                    <li><a href="blog-grid-3cols.html">Grid 3 columns</a></li>
-                                    <li><a href="blog-grid-4cols.html">Grid 4 columns</a></li>
-                                    <li><a href="blog-grid-sidebar.html">Grid sidebar</a></li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="#">Masonry</a>
-                                <ul>
-                                    <li><a href="blog-masonry-2cols.html">Masonry 2 columns</a></li>
-                                    <li><a href="blog-masonry-3cols.html">Masonry 3 columns</a></li>
-                                    <li><a href="blog-masonry-4cols.html">Masonry 4 columns</a></li>
-                                    <li><a href="blog-masonry-sidebar.html">Masonry sidebar</a></li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="#">Mask</a>
-                                <ul>
-                                    <li><a href="blog-mask-grid.html">Blog mask grid</a></li>
-                                    <li><a href="blog-mask-masonry.html">Blog mask masonry</a></li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="#">Single Post</a>
-                                <ul>
-                                    <li><a href="single.html">Default with sidebar</a></li>
-                                    <li><a href="single-fullwidth.html">Fullwidth no sidebar</a></li>
-                                    <li><a href="single-fullwidth-sidebar.html">Fullwidth with sidebar</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="elements-list.html">Elements</a>
-                        <ul>
-                            <li><a href="elements-products.html">Products</a></li>
-                            <li><a href="elements-typography.html">Typography</a></li>
-                            <li><a href="elements-titles.html">Titles</a></li>
-                            <li><a href="elements-banners.html">Banners</a></li>
-                            <li><a href="elements-product-category.html">Product Category</a></li>
-                            <li><a href="elements-video-banners.html">Video Banners</a></li>
-                            <li><a href="elements-buttons.html">Buttons</a></li>
-                            <li><a href="elements-accordions.html">Accordions</a></li>
-                            <li><a href="elements-tabs.html">Tabs</a></li>
-                            <li><a href="elements-testimonials.html">Testimonials</a></li>
-                            <li><a href="elements-blog-posts.html">Blog Posts</a></li>
-                            <li><a href="elements-portfolio.html">Portfolio</a></li>
-                            <li><a href="elements-cta.html">Call to Action</a></li>
-                            <li><a href="elements-icon-boxes.html">Icon Boxes</a></li>
-                        </ul>
-                    </li>
+                    <li><a href="#featured-slider">Featured</a></li>
+                    <li><a href="#store-footer">Contact</a></li>
+                    @guest
+                        <li><a href="{{ route('login') }}">Sign in</a></li>
+                        <li><a href="{{ route('register') }}">Sign up</a></li>
+                    @else
+                        @if (auth()->user()->isAdmin())
+                            <li><a href="{{ route('dashboard') }}">Admin Dashboard</a></li>
+                        @endif
+                    @endguest
                 </ul>
-            </nav><!-- End .mobile-nav -->
-
-            <div class="social-icons">
-                <a href="#" class="social-icon" target="_blank" title="Facebook"><i class="icon-facebook-f"></i></a>
-                <a href="#" class="social-icon" target="_blank" title="Twitter"><i class="icon-twitter"></i></a>
-                <a href="#" class="social-icon" target="_blank" title="Instagram"><i class="icon-instagram"></i></a>
-                <a href="#" class="social-icon" target="_blank" title="Youtube"><i class="icon-youtube"></i></a>
-            </div><!-- End .social-icons -->
-        </div><!-- End .mobile-menu-wrapper -->
-    </div><!-- End .mobile-menu-container -->
+            </nav>
+        </div>
+    </div>
 
     <div class="container newsletter-popup-container mfp-hide" id="newsletter-popup-form">
         <div class="row justify-content-center">
@@ -1963,14 +1645,14 @@
                                         placeholder="Your Email Address" aria-label="Email Address" required>
                                     <div class="input-group-append">
                                         <button class="btn" type="submit" style="background: #0b1026; border-color: #0b1026;"><span>go</span></button>
-                                    </div><!-- .End .input-group-append -->
-                                </div><!-- .End .input-group -->
+                                    </div>
+                                </div>
                             </form>
                             <div class="custom-control custom-checkbox">
                                 <input type="checkbox" class="custom-control-input" id="register-policy-2" required>
                                 <label class="custom-control-label" for="register-policy-2">Do not show this popup
                                     again</label>
-                            </div><!-- End .custom-checkbox -->
+                            </div>
                         </div>
                     </div>
                     <div class="col-xl-2-5col col-lg-5 d-flex align-items-center justify-content-center"
@@ -1983,33 +1665,156 @@
             </div>
         </div>
     </div>
-    <!-- Plugins JS File -->
-    <script src="assets/book/js/jquery.min.js"></script>
-    <script src="assets/book/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/book/js/jquery.hoverIntent.min.js"></script>
-    <script src="assets/book/js/jquery.waypoints.min.js"></script>
-    <script src="assets/book/js/superfish.min.js"></script>
-    <script src="assets/book/js/owl.carousel.min.js"></script>
-    <script src="assets/book/js/imagesloaded.pkgd.min.js"></script>
-    <script src="assets/book/js/isotope.pkgd.min.js"></script>
-    <script src="assets/book/js/wNumb.js"></script>
-    <script src="assets/book/js/nouislider.min.js"></script>
-    <script src="assets/book/js/bootstrap-input-spinner.js"></script>
-    <script src="assets/book/js/jquery.magnific-popup.min.js"></script>
 
-    <!-- Main JS File -->
-    <script src="assets/book/js/main.js"></script>
-    <script src="assets/book/js/demos/demo-11.js"></script>
+    <!-- Plugins JS File -->
+    <script src="{{ asset('assets/book/js/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/jquery.hoverIntent.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/jquery.waypoints.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/superfish.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/wNumb.js') }}"></script>
+    <script src="{{ asset('assets/book/js/nouislider.min.js') }}"></script>
+    <script src="{{ asset('assets/book/js/bootstrap-input-spinner.js') }}"></script>
+    <script src="{{ asset('assets/book/js/jquery.magnific-popup.min.js') }}"></script>
+
+    <!-- Main JS File (restores original Isotope & filter drawer animations) -->
+    <script src="{{ asset('assets/book/js/main.js') }}"></script>
+    <script src="{{ asset('assets/book/js/demos/demo-11.js') }}"></script>
     <script>
         (() => {
+            // Staggered editorial entrance reveal for book cards
+            const cards = document.querySelectorAll('.editorial-book-card');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+                        const card = entry.target;
+                        const delay = (Number(card.dataset.staggerIndex || 0) % 4) * 70;
+                        window.setTimeout(() => card.classList.add('is-visible'), delay);
+                        observer.unobserve(card);
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+                cards.forEach((card, index) => {
+                    card.dataset.staggerIndex = index;
+                    observer.observe(card);
+                });
+            } else {
+                cards.forEach((card) => card.classList.add('is-visible'));
+            }
+
+            // Integrate slide-down filter drawer (categories, sort, stock, price range) with Isotope
+            window.addEventListener('load', () => {
+                const $grid = window.jQuery ? window.jQuery('.products-container') : null;
+                if (!$grid || !$grid.length || !window.jQuery.fn.isotope) {
+                    return;
+                }
+
+                // Configure sortData on the Isotope instance created by main.js
+                const ensureIsotope = () => {
+                    $grid.isotope({
+                        getSortData: {
+                            newest: (el) => -parseInt(el.dataset.id || '0', 10),
+                            price_asc: (el) => parseFloat(el.dataset.price || '0'),
+                            price_desc: (el) => -parseFloat(el.dataset.price || '0'),
+                            title: (el) => (el.dataset.title || '').toLowerCase(),
+                        },
+                    });
+                };
+
+                let minPrice = 0;
+                let maxPrice = 10000;
+
+                const applyDrawerFilters = () => {
+                    ensureIsotope();
+                    const selectedCats = Array.from(document.querySelectorAll('.js-cat-filter:checked')).map((el) => el.value);
+                    const inStockOnly = Boolean(document.getElementById('filter-in-stock')?.checked);
+                    const sortValue = document.querySelector('.js-sort-radio:checked')?.value || 'newest';
+
+                    $grid.isotope({
+                        transitionDuration: '0.65s',
+                        sortBy: sortValue,
+                        filter: function () {
+                            const price = parseFloat(this.dataset.price || '0');
+                            const stock = parseInt(this.dataset.stock || '0', 10);
+
+                            if (price < minPrice || price > maxPrice) {
+                                return false;
+                            }
+                            if (inStockOnly && stock <= 0) {
+                                return false;
+                            }
+                            if (selectedCats.length > 0 && !selectedCats.some((selector) => this.matches(selector))) {
+                                return false;
+                            }
+                            return true;
+                        },
+                    });
+                };
+
+                document.querySelectorAll('.js-cat-filter, .js-sort-radio, #filter-in-stock').forEach((input) => {
+                    input.addEventListener('change', applyDrawerFilters);
+                });
+
+                const priceSlider = document.getElementById('price-slider');
+                if (priceSlider && priceSlider.noUiSlider) {
+                    priceSlider.noUiSlider.set([0, 1000]);
+                    priceSlider.noUiSlider.on('update', (values) => {
+                        const parseMoney = (val) => parseFloat(String(val).replace(/[^0-9.]/g, '')) || 0;
+                        minPrice = parseMoney(values[0]);
+                        maxPrice = parseMoney(values[1]) >= 1000 ? 100000 : parseMoney(values[1]);
+                    });
+                    priceSlider.noUiSlider.on('change', applyDrawerFilters);
+                }
+
+                document.querySelector('.widget-filter-clear')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelectorAll('.js-cat-filter, #filter-in-stock').forEach((el) => {
+                        el.checked = false;
+                    });
+                    const defaultSort = document.getElementById('sort-newest');
+                    if (defaultSort) {
+                        defaultSort.checked = true;
+                    }
+                    minPrice = 0;
+                    maxPrice = 100000;
+                    if (priceSlider && priceSlider.noUiSlider) {
+                        priceSlider.noUiSlider.set([0, 1000]);
+                    }
+                    ensureIsotope();
+                    $grid.isotope({ filter: '*', sortBy: 'newest', transitionDuration: '0.65s' });
+                });
+            });
+
+            // Cart AJAX (safe DOM rendering + pop animation)
             const cartDropdown = document.querySelector('.cart-dropdown');
             const cartProducts = document.getElementById('book-cart-products');
             const cartCount = document.getElementById('book-cart-count');
             const cartHeaderTotal = document.getElementById('book-cart-header-total');
             const cartTotal = document.getElementById('book-cart-total');
+            const clearButton = document.getElementById('book-cart-clear-btn');
             const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
             const formatPrice = (price) => `$${Number(price).toFixed(2)}`;
+
+            const popCartBadge = () => {
+                cartCount.classList.remove('is-popping');
+                void cartCount.offsetWidth;
+                cartCount.classList.add('is-popping');
+            };
+
+            const updateCartSummary = (result) => {
+                renderCart(result.items || []);
+                cartCount.textContent = result.count ?? 0;
+                cartHeaderTotal.textContent = formatPrice(result.total ?? 0);
+                cartTotal.textContent = formatPrice(result.total ?? 0);
+                popCartBadge();
+            };
 
             const renderCart = (items) => {
                 while (cartProducts.firstChild) {
@@ -2056,24 +1861,86 @@
                     imageLink.appendChild(image);
                     imageContainer.appendChild(imageLink);
 
-                    product.append(details, imageContainer);
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.className = 'book-cart-remove';
+                    removeBtn.dataset.removeUrl = item.removeUrl;
+                    removeBtn.setAttribute('aria-label', `Remove ${item.name}`);
+                    removeBtn.textContent = '×';
+
+                    product.append(details, imageContainer, removeBtn);
                     cartProducts.appendChild(product);
                 });
             };
 
             document.addEventListener('click', async (event) => {
-                const button = event.target.closest('.book-add-to-cart');
-                if (!button) {
+                const addButton = event.target.closest('.book-add-to-cart');
+                if (addButton) {
+                    const feedback = addButton.closest('.editorial-book-card')?.querySelector('.book-cart-feedback');
+                    addButton.disabled = true;
+                    if (feedback) {
+                        feedback.classList.remove('is-error');
+                        feedback.textContent = '';
+                    }
+
+                    try {
+                        const response = await fetch(addButton.dataset.url, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken,
+                            },
+                            credentials: 'same-origin',
+                        });
+                        const result = await response.json();
+
+                        if (!response.ok) {
+                            throw new Error(result.message || 'Unable to add this book to your cart.');
+                        }
+
+                        updateCartSummary(result);
+                        if (feedback) {
+                            feedback.textContent = result.message;
+                        }
+                        addButton.disabled = result.addedQuantity >= result.stock;
+                        addButton.textContent = addButton.disabled ? 'In Cart' : 'Add to Cart';
+
+                        if (window.jQuery && window.jQuery.fn.dropdown) {
+                            window.jQuery(cartDropdown.querySelector('.dropdown-toggle')).dropdown('show');
+                        }
+                    } catch (error) {
+                        addButton.disabled = false;
+                        if (feedback) {
+                            feedback.classList.add('is-error');
+                            feedback.textContent = error.message;
+                        }
+                    }
                     return;
                 }
 
-                const feedback = button.parentElement.querySelector('.book-cart-feedback');
-                button.disabled = true;
-                feedback.textContent = '';
+                const removeButton = event.target.closest('[data-remove-url]');
+                if (removeButton) {
+                    try {
+                        const response = await fetch(removeButton.dataset.removeUrl, {
+                            method: 'DELETE',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken,
+                            },
+                            credentials: 'same-origin',
+                        });
+                        const result = await response.json();
+                        if (response.ok) {
+                            updateCartSummary(result);
+                        }
+                    } catch (_) {}
+                }
+            });
 
+            clearButton?.addEventListener('click', async () => {
                 try {
-                    const response = await fetch(button.dataset.url, {
-                        method: 'POST',
+                    const response = await fetch(clearButton.dataset.clearUrl, {
+                        method: 'DELETE',
                         headers: {
                             'Accept': 'application/json',
                             'X-CSRF-TOKEN': csrfToken,
@@ -2081,32 +1948,13 @@
                         credentials: 'same-origin',
                     });
                     const result = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(result.message || 'Unable to add this book to your cart.');
+                    if (response.ok) {
+                        updateCartSummary(result);
                     }
-
-                    renderCart(result.items);
-                    cartCount.textContent = result.count;
-                    cartHeaderTotal.textContent = formatPrice(result.total);
-                    cartTotal.textContent = formatPrice(result.total);
-                    feedback.textContent = result.message;
-                    button.disabled = result.addedQuantity >= result.stock;
-                    button.textContent = button.disabled ? 'In Cart' : 'Add to Cart';
-
-                    if (window.jQuery && window.jQuery.fn.dropdown) {
-                        window.jQuery(cartDropdown.querySelector('.dropdown-toggle')).dropdown('show');
-                    }
-                } catch (error) {
-                    button.disabled = false;
-                    feedback.textContent = error.message;
-                }
+                } catch (_) {}
             });
         })();
     </script>
 </body>
-
-
-<!-- molla/index-11.html  22 Nov 2019 09:58:42 GMT -->
 
 </html>

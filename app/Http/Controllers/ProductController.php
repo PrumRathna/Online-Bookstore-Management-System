@@ -15,18 +15,82 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         if (! Schema::hasTable('producttbl')) {
             abort(500, 'The producttbl table is missing. Run the database setup before opening the products page.');
         }
 
-        $products = Product::with('category')->paginate(10);
+        $searchQuery = mb_substr(trim((string) $request->query('q', '')), 0, 100);
+        $selectedCategoryId = $request->integer('category') ?: null;
+        $selectedStock = (string) $request->query('stock', '');
+        if (! in_array($selectedStock, ['in', 'low', 'out'], true)) {
+            $selectedStock = '';
+        }
+
         $categories = Schema::hasTable('categorytbl')
             ? Category::orderBy('catetitle')->get()
             : collect();
 
-        return view('Products.products', compact('products', 'categories'));
+        $totalCount = Product::count();
+        $lowStockCount = Product::where('qty', '<=', 5)->count();
+        $outOfStockCount = Product::where('qty', '<=', 0)->count();
+
+        $productsQuery = Product::with('category');
+        if ($searchQuery !== '') {
+            $like = '%'.$searchQuery.'%';
+            $productsQuery->where(function ($query) use ($like) {
+                $query->where('proname', 'like', $like)
+                    ->orWhere('author', 'like', $like)
+                    ->orWhere('isbn', 'like', $like)
+                    ->orWhereHas('category', function ($catQuery) use ($like) {
+                        $catQuery->where('catetitle', 'like', $like);
+                    });
+            });
+        }
+
+        if ($selectedCategoryId !== null && $categories->contains('cateid', $selectedCategoryId)) {
+            $productsQuery->where('cateid', $selectedCategoryId);
+        } else {
+            $selectedCategoryId = null;
+        }
+
+        if ($selectedStock === 'out') {
+            $productsQuery->where('qty', '<=', 0);
+        } elseif ($selectedStock === 'low') {
+            $productsQuery->where('qty', '<=', 5);
+        } elseif ($selectedStock === 'in') {
+            $productsQuery->where('qty', '>', 0);
+        }
+
+        $products = $productsQuery->orderByDesc('proid')->paginate(10)->withQueryString();
+
+        return view('Products.products', compact(
+            'products',
+            'categories',
+            'searchQuery',
+            'selectedCategoryId',
+            'selectedStock',
+            'totalCount',
+            'lowStockCount',
+            'outOfStockCount'
+        ));
+    }
+
+    public function updateStock(Request $request, Product $product)
+    {
+        $validated = $request->validate([
+            'delta' => ['nullable', 'integer', 'between:-1000,1000'],
+            'qty' => ['nullable', 'integer', 'min:0', 'max:100000'],
+        ]);
+
+        $newQty = $request->filled('qty')
+            ? (int) $validated['qty']
+            : max(0, (int) $product->qty + (int) ($validated['delta'] ?? 0));
+
+        $product->update(['qty' => $newQty]);
+
+        return back()->with('success', "Stock for \"{$product->proname}\" updated to {$newQty}.");
     }
 
     /**

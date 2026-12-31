@@ -47,7 +47,10 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = DB::table('users')->latest()->get();
+        $users = User::query()
+            ->select('id', 'name', 'email', 'email_verified_at', 'is_admin', 'created_at')
+            ->latest()
+            ->get();
 
         return view('user.users', compact('users'));
     }
@@ -68,7 +71,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'max:128', 'confirmed'],
         ]);
 
         User::create($validated);
